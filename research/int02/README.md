@@ -1,0 +1,18 @@
+# INT02 — bounded research baseline (29 November 2026)
+
+Status: research / external review pending. This track does not alter the frozen CFC Anchor, Operator Wrapper or historical repository material.
+
+INT02 explores a transaction-bound control layer and a synthetic information-assessment boundary. Local engineering results are not independent evidence or production authorization.
+
+- [Project status and evidence register](PROJECT_STATUS.md)
+- [Frozen baselines and outstanding gaps](FROZEN_BASELINES.md)
+- [Independent review request](independent-review/REVIEW_REQUEST_EN.md)
+- [Artifact identity register](independent-review/SHA256SUMS)
+
+## Reviewer package status
+
+The exact local G5AM archive exists and has been checked locally. Binary publication is **PENDING**. Do not infer availability of the ZIP from the checksum record. The package must be uploaded unchanged to `research/int02/independent-review/INT02_N16C5G5AM_INDEPENDENT_REVIEW_INTAKE.zip` and its downloaded bytes checked against SHA256SUMS before this review packet is distributed.
+
+G5AM contains the G5AL evidence-availability packet and a draft external review request; it is not a complete distribution of all INT02 Windows source and historical evidence. Review is limited to assumptions, not actual operational authorization.
+
+No reviewer is assigned. A01 and A02 remain open. LIVE EFFECT: HOLD.
