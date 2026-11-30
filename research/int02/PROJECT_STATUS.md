@@ -1,6 +1,14 @@
 # INT02 — project status and evidence register
 
-Checkpoint: G5AN / G5AO, 29 November 2026.
+## Current checkpoint — G5AW, 30 November 2026
+
+Four AI review reports supplied; no independent human validation. R01–R09 have candidate treatments or local packaging; R10–R12 remain OPEN. See [correction review](CORRECTION_REVIEW_2026-11-30.md) and [correction archive identities](CORRECTION_ARTIFACTS_SHA256).
+
+G5AW: selected local replay bundle, 14 archive identities and seven recorded exact parsed-JSON replays. Binary publication remains PENDING; public reproducibility not established. No change to frozen code, no operational gap closed. A01–A11 retain prior scope and status. M6 HOLD / E2E 0/6 / CP15 NOT CONNECTED / real authorization NO / LIVE EFFECT HOLD. Operational readiness NO GO. Next: G5AX, independent validation contract.
+
+## Historical checkpoint — G5AN / G5AO, 29 November 2026
+
+The section below preserves the earlier recorded status; reviewer availability and findings in that section are historical, not the current review intake status.
 
 | Track | Recorded result | Evidence class |
 |---|---|---|
