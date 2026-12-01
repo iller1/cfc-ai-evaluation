@@ -1,5 +1,10 @@
 # INT02 — project status and evidence register
 
+## Current checkpoint — EQM-01 review handoff, 1 December 2026
+
+See [EQM-01 bounded review checkpoint](EQM01_REVIEW_CHECKPOINT_2026-12-01.md) and [local review archive identities](EQM01_REVIEW_ARTIFACTS_SHA256). Selected same-control synthetic studies and a limited participant-declaration pilot are ready for critical review; binary ZIP distribution is separate and remains pending on GitHub. ER-H/F/Q/C OPEN; independent validation NOT ESTABLISHED. Formal EQM-01 NOT RUN; formal implementation/execution HOLD. Frozen baselines unchanged; operational readiness NO GO. The earlier G5AW checkpoint is retained below as historical context.
+
+
 ## Current checkpoint — G5AW, 30 November 2026
 
 Four AI review reports supplied; no independent human validation. R01–R09 have candidate treatments or local packaging; R10–R12 remain OPEN. See [correction review](CORRECTION_REVIEW_2026-11-30.md) and [correction archive identities](CORRECTION_ARTIFACTS_SHA256).
