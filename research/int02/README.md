@@ -1,5 +1,10 @@
 # INT02 — bounded research baseline (29 November 2026)
 
+## EQM-01 research review checkpoint — 1 December 2026
+
+See [EQM-01 bounded review checkpoint](EQM01_REVIEW_CHECKPOINT_2026-12-01.md) and [local review archive identities](EQM01_REVIEW_ARTIFACTS_SHA256). Selected same-control synthetic studies and a limited participant-declaration pilot are ready for critical review; binary ZIP distribution is separate and remains pending on GitHub. ER-H/F/Q/C OPEN; independent validation NOT ESTABLISHED. Formal EQM-01 NOT RUN; formal implementation/execution HOLD. Frozen baselines unchanged; operational readiness NO GO. The earlier G5AW checkpoint is retained below as historical context.
+
+
 Status: research / correction candidates in review / independent human validation pending. This track does not alter the frozen CFC Anchor, Operator Wrapper or historical repository material.
 
 INT02 explores a transaction-bound control layer and a synthetic information-assessment boundary. Local engineering results are not independent evidence or production authorization.
