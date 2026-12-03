@@ -1,5 +1,10 @@
 # INT02 — bounded research baseline (29 November 2026)
 
+## Research checkpoint 04 — 3 December 2026
+
+See [checkpoint 04](EQM01_RESEARCH_CHECKPOINT04_2026-12-03.md) and [archive identities](EQM01_CHECKPOINT04_ARCHIVES_SHA256). Round 04/05 AI-assisted design consultation, USC-01 v0.3 + E01 and MMDC remain project proposals, not independent validation. Full schema OPEN_SCHEMA; P03 unit OPEN_SCOPE. External Evidence Intake 02 ready for paper-only invitation in original ER-H/C scope; all twelve actual-control rows UNKNOWN, roles unassigned, no response acquired. R11 limited structural support; R10/R12 and ER-H/F/Q/C OPEN. IVC NOT ACCEPTED, DEC NOT ADMITTED, formal EQM-01 NOT RUN, freeze/construction/execution HOLD, CFC frozen, operational NO GO. Local ZIP supplied separately. Earlier checkpoints retained below.
+
+
 ## Research checkpoint 03 — 3 December 2026
 
 See [checkpoint 03](EQM01_RESEARCH_CHECKPOINT03_2026-12-03.md) and [archive identities](EQM01_CHECKPOINT03_ARCHIVES_SHA256). Seven corrections and USC-01 v0.1 remain review candidates. Coverage wording corrected: 6,580 derived design cells, not per-cell execution receipts; 6,204 distinct structural combinations. R10/R12 OPEN; R11 supported only for static accounting. CC05/12 external blockers. ER-H/F/Q/C OPEN; IVC NOT ACCEPTED; DEC NOT ADMITTED; formal EQM-01 NOT RUN; implementation/execution HOLD; CFC frozen; operational NO GO. Binary package supplied separately. Earlier checkpoints retained below.
