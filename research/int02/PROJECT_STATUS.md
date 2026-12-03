@@ -1,5 +1,10 @@
 # INT02 — project status and evidence register
 
+## Research checkpoint 02 — 3 December 2026
+
+See [checkpoint 02 and local archive identity](EQM01_RESEARCH_CHECKPOINT_2026-12-03.md). R10–R12 have documented candidate treatments, not closure; four omitted source-index READMEs restored; static coverage audit reproduced five output files. ER-H/F/Q/C OPEN; IVC-01 NOT ACCEPTED; DEC-01 NOT ADMITTED; formal EQM-01 NOT RUN; implementation/execution HOLD; CFC frozen; operational NO GO. Binary distribution remains separate and pending on GitHub. Earlier checkpoints retained below.
+
+
 ## Current checkpoint — EQM-01 review handoff, 1 December 2026
 
 See [EQM-01 bounded review checkpoint](EQM01_REVIEW_CHECKPOINT_2026-12-01.md) and [local review archive identities](EQM01_REVIEW_ARTIFACTS_SHA256). Selected same-control synthetic studies and a limited participant-declaration pilot are ready for critical review; binary ZIP distribution is separate and remains pending on GitHub. ER-H/F/Q/C OPEN; independent validation NOT ESTABLISHED. Formal EQM-01 NOT RUN; formal implementation/execution HOLD. Frozen baselines unchanged; operational readiness NO GO. The earlier G5AW checkpoint is retained below as historical context.
