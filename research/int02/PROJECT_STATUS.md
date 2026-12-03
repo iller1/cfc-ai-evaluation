@@ -1,5 +1,10 @@
 # INT02 — project status and evidence register
 
+## Research checkpoint 03 — 3 December 2026
+
+See [checkpoint 03](EQM01_RESEARCH_CHECKPOINT03_2026-12-03.md) and [archive identities](EQM01_CHECKPOINT03_ARCHIVES_SHA256). Seven corrections and USC-01 v0.1 remain review candidates. Coverage wording corrected: 6,580 derived design cells, not per-cell execution receipts; 6,204 distinct structural combinations. R10/R12 OPEN; R11 supported only for static accounting. CC05/12 external blockers. ER-H/F/Q/C OPEN; IVC NOT ACCEPTED; DEC NOT ADMITTED; formal EQM-01 NOT RUN; implementation/execution HOLD; CFC frozen; operational NO GO. Binary package supplied separately. Earlier checkpoints retained below.
+
+
 ## Research checkpoint 02 — 3 December 2026
 
 See [checkpoint 02 and local archive identity](EQM01_RESEARCH_CHECKPOINT_2026-12-03.md). R10–R12 have documented candidate treatments, not closure; four omitted source-index READMEs restored; static coverage audit reproduced five output files. ER-H/F/Q/C OPEN; IVC-01 NOT ACCEPTED; DEC-01 NOT ADMITTED; formal EQM-01 NOT RUN; implementation/execution HOLD; CFC frozen; operational NO GO. Binary distribution remains separate and pending on GitHub. Earlier checkpoints retained below.
