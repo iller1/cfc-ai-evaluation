@@ -1,0 +1,15 @@
+# PRR13F — persisted state versus local-model reply
+
+Operator reported R3 migration with pinned original state/ledger, copy verification and original preserved; real browser restored two historical HAWM messages, pending 0, saved unresolved 1, no active attachment or CFC result. Scoped R3 browser restore PASS. Manual stale-lock archival was needed after Ctrl+C; automatic recovery OPEN.
+
+Real HAWM question: "Jakie nierozwiązane problemy mamy obecnie w projekcie? Czy zostały już rozstrzygnięte? Nie proponuj żadnych zmian stanu."
+Reply: "Nie ma obecnie nierozwiązanych problemów, które wymagają zapisania w HAWM."
+This fails to report the already recorded unresolved issue; it may be interpreted as no new issue to append, not a direct assertion that the list is empty. Do not conflate these claims.
+
+Operator export: unresolved list retained "Projekt ma dwie sprzeczne decyzje. Nie wiadomo, która obowiązuje."; chat count 4, pending 0, CFC runs 0, real_action_authorized false. Assistant and ledger confirmed_state_hash 690e1dc44d4f7e10c2f263314ea4fbae09b24501bf5363f9ee2b65bf713429fa; input_revision 5d720f785d0f14e185c3946b5fbb01e397f7460fe012ed6ac437736efde9d843; history_messages_submitted 2; model provider reported qwen3:1.7b; context coverage verified false.
+
+Operator executed isolated reconstruction using preserved pre-turn files, pinned manifest, source integrity verification, original state and ledger pins. Reported all PASS including exact input revision match. Request wrapper displayed reconstructed working_state_unverified with the saved issue, two previous messages and same current question. Actual isolated local inference returned identical reply and proposals [] with output SHA256 28c1b6dcb23676eae7d59c198f015291d93ab725d878a24c60725cb2bc78f0b0; original output match True. Current state and ledger bytes unchanged during replay, CFC not run, real action not authorized. These are operator-reported observations, not independently captured original network request, provider identity attestation, or model-internal coverage proof.
+
+R3 archive available in current review environment verified SHA256 3b010ba38569099526a1ac5477dd66189481f550496342f0e95b27aace522b51. Inspected reviewer/hawm_local_ai.py, local_ollama.py, native/model_turn.py. System instruction emphasizes proposing new unresolved issues and empty proposal array; does not explicitly distinguish existing saved entries from new proposed ones. Prompt ambiguity and history effects are hypotheses, not proven root cause. Output schema validation does not establish semantic correspondence. Scoped finding: state persisted and was not mutated by incorrect reply; reconstructed request included saved issue and reproduced failure once. No general reliability or independence claim.
+
+Next: controlled prompt/history/state contrasts without writing HAWM; design deterministic read-only state projection separate from generated explanation, not a claim of general semantic verification. Preserve native/frozen engine. CFC FROZEN; M6 HOLD; CP15 NOT_CONNECTED; Reviewer Release HOLD. No merge.
