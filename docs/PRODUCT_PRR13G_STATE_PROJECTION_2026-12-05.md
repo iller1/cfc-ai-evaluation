@@ -1,0 +1,15 @@
+# PRR13G — deterministic recorded issue projection
+
+## PRR13F-D3 operator-reported controlled contrasts
+
+T01 original prompt without history: recognized conflict but did not clearly enumerate recorded unresolved state (PARTIAL). T02 improved prompt with original state and history: one recorded conflict correctly identified (PASS for semantic reporting, not exact quote or fact verification). T03 improved prompt with empty state and original history: no recorded issues reported (PASS for this contrast). T04 improved prompt with different state: delivery deadline issue recognized, REF-739 omitted (PARTIAL for fidelity; semantic topic identified). All four returned empty proposals; operator script reported HAWM files unchanged and CFC not run. One call per condition, incomplete factorial design; no causal isolation or general prompt robustness claim.
+
+## R3-derived PRR13G candidate
+
+Parent ZIP verified SHA256 3b010ba38569099526a1ac5477dd66189481f550496342f0e95b27aace522b51. Added the exact D3 improved system instruction to reviewer/hawm_local_ai.py. Extended existing proposal inbox GET projection with existing_unresolved, preserving text, order and duplicates from same native snapshot as count and pending suggestions. UI separates recorded state from proposals and unverified model reply; renders via textContent, validates string list and count, clears previous list on refresh/failure, refuses stale asynchronous results, refreshes on HAWM scope switch. Label is last read, not live verified truth. No new execution route, no automatic mutation, no semantic guard or guarantee about generated answers. Native, launcher, frozen engine bytes unchanged.
+
+Candidate ZIP SHA256 b556ef8fcd66bcc8c8eaf7be141d88148b0bba46f29e639f20e683adcf0ecc9b; manifest SHA256 b96f9dffb264afd2f0efbf5c54c5af3f1d642f899fa9dc4a9102d50422ae421b; 49/49 manifest hashes, 50 ZIP entries, integrity checked. Seven entries changed (reviewer/hawm_local_ai.py, product_proposals.py, workspace.html, workspace.js, test_continuity.js, test_hawm_ai.py, manifest), 43 unchanged.
+
+Actual Node syntax check and minimal DOM suites: continuity 18/18, restore 12/12, new projection 7/7 (exact text incl REF-739 and duplicates, empty state, malformed list/count, failed refresh, loading, stale response). Initial added assertion incorrectly expected Polish under English test default; corrected assertion, all rerun PASS. Actual mock-model real gateway/native suite 29/29, includes exact read-only projection without provider call or native writes and rejected proposal excluded. Actual offline gateway suite 21/21, synthetic CFC only. No real browser or actual model test of new candidate yet. Tests are not independent certification. No user project data changed by build.
+
+Next: stop R3, preserve and pin current state/ledger, reconcile no-run project before scoped copy to new candidate; test exact rendered list and actual model with human rejection. Automatic lock recovery remains OPEN. CFC FROZEN; M6 HOLD; CP15 NOT_CONNECTED; Reviewer Release HOLD. No merge.
