@@ -1,0 +1,9 @@
+# PRR15C-R1–R3 — missing ledger with retained historical state
+
+2026-12-06. Operator reported a fresh isolated copy of pinned PRR14E candidate with pinned historical state.json but intentionally absent ledger.jsonl. Preconditions passed. Launcher started without a missing-ledger diagnostic in supplied console output.
+
+Before first GET export, ledger already existed, zero bytes, SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. State unchanged, SHA256 47448675819f7a7d5935be6f14de6e0d8fba68ad16de03bf395803ce89e78310. Export HTTP 200, same state as disk, one unresolved issue REF-739, four chat messages, two proposals REJECTED and CONFIRMED, zero ledger events. Empty ledger unchanged across GET. Reference and original evidence state/ledger pins passed. Observation script sent no mutating requests.
+
+REL-02 and REL-01 confirmed in complementary missing-ledger scenario, not new defect IDs. PRR15B missing-state scenario produced empty state and retained eight ledger events; PRR15C retained historical state and empty ledger. Both served ordinary successful exports. Neither establishes that a mutating operation would succeed, that interrupted writes produce identical outcomes, or that original protected data was lost. Operator-reported evidence only, not independent reproduction.
+
+Required correction: explicit new-workspace initialization, fail-closed persistence checks for missing or inconsistent records, preserve evidence, distinguish recovery-required state from ordinary service. No silent recreation of established history. Next capture observed state/ledger/export in separate evidence directory, then stop disposable instance and test malformed ledger in a fresh pinned copy. REL-03 and REL-04 remain open. REL-05 confirmed. CFC FROZEN; M6 HOLD; CP15 NOT_CONNECTED; Reviewer Release HOLD. No merge.

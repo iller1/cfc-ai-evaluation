@@ -1,0 +1,7 @@
+# PRR14E-R12 — fresh browser observation and PRR15 entry
+
+2026-12-06. Operator reported fresh private-browser view on restarted server, initially general chat with no attachment or current CFC result. Switching to HAWM restored four historical messages, one saved unresolved issue REF-739, zero pending proposals, no active document, no current CFC result or previous action notices. Expected fresh-view behavior observed. Cause of earlier R10 stale attachment observation remains unestablished; not reproduced in fresh session.
+
+Combined with R11 operator-reported 17/17 persistence checks, controlled-restart document proposal lifecycle is accepted for tested local synthetic scope. No claim of independent reproduction, unaided semantic selection, source authenticity, in-product source archive, terminal source presentation beyond export, atomic writes or production readiness.
+
+PRR15 entry: preserve current working PRR14E and evidence pins; create isolated disposable test copy from pinned candidate archive; inspect actual startup, lock, state/ledger/receipt write and recovery paths before defining fault injection. Test idle abrupt shutdown separately from interrupted writes, corrupted/inconsistent persistence and replay behavior. Never inject faults into the working instance or frozen engine. Fail closed on ambiguous recovery; no silent repair or replay. New fixes only in separate candidate after reproducing defects. Business roadmap v1.1 remains active. CFC FROZEN; M6 HOLD; CP15 NOT_CONNECTED; Reviewer Release HOLD. No merge.

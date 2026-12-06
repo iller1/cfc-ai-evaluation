@@ -1,0 +1,11 @@
+# PRR15E-R1–R3 — valid JSON, inconsistent proposal lifecycle
+
+2026-12-06. Operator prepared disposable copy of pinned PRR14E archive and evidence. Removed exactly one state_proposal_confirmed event for proposal 88212850-b300-46da-88ff-fa3dc13ef681. Removed record SHA256 586d32eb8c9e93aa8de9fcb4420527b1aa92c63124f16c3da8131ebc01fe6545; modified ledger SHA256 37f64c101b6319a82583c8bf207974b956890d9dbaa34712e464f7aa3547de5f. Historical state unchanged SHA256 47448675819f7a7d5935be6f14de6e0d8fba68ad16de03bf395803ce89e78310. Seven valid JSON events; strict parser rejected duplicate keys and nonfinite constants by construction.
+
+Startup succeeded. GET /api/native/export returned HTTP 200 with seven events, state and ledger matching disk, proposal CONFIRMED and value retained in unresolved, lifecycle only state_proposal_created. No inconsistency diagnostic in supplied export metadata or headers. Both files unchanged across GET. Reference and evidence state/ledger pins passed. Observation script sent no mutating requests.
+
+REL-01 extended to valid-syntax lifecycle mismatch; not a new defect ID. REL-02, REL-03, REL-05 previously confirmed. REL-04 remains open: deliberately removing an event is not evidence of an actual interrupted write. No conclusion about ability to mutate or run CFC from inconsistent state. Runtime verification flags concern CFC identity, not HAWM persistence integrity.
+
+PRR15D-R4C separately reported eight exported events after restart with unchanged corrupted ledger, raw state and orphan lock preserved; export SHA256 9b36f7858a92b55ab073aa9a5b4a3c83d4d1ecc44a1c49c3f0740b9cace7c305. Count reproduces omission, original R3 supplies absence-of-diagnostic observation.
+
+Next capture E raw files and export, then inspect exact pinned source write paths locally before selecting a deterministic interruption boundary. Use only separate disposable instrumented copy; distinguish injected process termination at a known write boundary from uninstrumented production crash or power loss. No changes to protected reference or frozen engine. Operator-reported evidence, not independent reproduction. CFC FROZEN; M6 HOLD; CP15 NOT_CONNECTED; Reviewer Release HOLD. No merge.
