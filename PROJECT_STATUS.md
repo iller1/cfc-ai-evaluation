@@ -1,5 +1,13 @@
 # CFC Project Status
 
+## Research checkpoint — 11 December 2026
+
+The frozen public baselines and released Demonstrator remain unchanged. A separate bounded research workstream is examining the distinction between authorized execution, observed effects and evidence-supported decision closure. This work is not operationally integrated into the public controller or the Integration Layer.
+
+Current disposition: **evidence qualification / admission HOLD**. Internal research does not establish complete observation, final settlement of consequences, independent validation or production readiness. Independent technical review and any further admission decision remain open. No new public experimental result, candidate source, deployment authorization or release is announced by this status update.
+
+The public project's validation priorities and claim boundaries below remain in force. Further progression requires sufficient evidence and a separate authorization decision; absence of sufficient evidence must not be treated as a positive result.
+
 ## Current stage
 
 CFC is currently in the external validation, controlled-study preparation, and bounded productization stage.
