@@ -1,12 +1,18 @@
-# CFC Demonstrator v1.0
+# CFC Demonstrator v1.0.1
 
 Minimal local demonstrator over the frozen CFC Anchor execution track.
 
 `INPUT / EVIDENCE STATE -> MODEL CONCLUSION -> FROZEN CFC CHECK -> ALLOW / STOP + CLAIM STATE + REASON`
 
+## Security update
+
+Use v1.0.1 for local evaluation. It supersedes the v1.0 browser server, which could serve files outside the demo folder. Stop any older server and extract the new package into a fresh directory. Keep the default loopback binding. Use only synthetic cases.
+
+The server now serves only the UI and configured reference files as static content. Run `python verify_http_boundary.py` to check local HTTP routes, then `python verify_release.py` to verify the manifest and controller replays. This targeted check covers the reported file access issue. It provides no production approval.
+
 ## Status
 
-This v1.0 package is the reconciled successor to the historical `cfc-demonstrator-v1.0-rc1` release candidate. The exact CASE_09 and CASE_10 bytes were recovered from the preserved RC1 release asset and verified against the preserved SHA-256 integrity anchors before inclusion in the reconciled source tree.
+The original v1.0 package is the reconciled successor to the historical `cfc-demonstrator-v1.0-rc1` release candidate. The exact CASE_09 and CASE_10 bytes were recovered from the preserved RC1 release asset and verified against the preserved SHA-256 integrity anchors before inclusion in the reconciled source tree.
 
 The frozen execution boundary is unchanged:
 
@@ -20,7 +26,7 @@ Requirements: Python 3.10 or newer. No third-party Python packages, pip install,
 
 Windows: double-click `RUN_DEMO.bat` or run `python server.py`.
 
-macOS/Linux: run `./run_demo.sh`.
+macOS/Linux: run `sh run_demo.sh`.
 
 Open `http://127.0.0.1:8765`.
 

@@ -1,8 +1,9 @@
 from __future__ import annotations
 import hashlib, json, os, shutil, subprocess, sys, tempfile, zipfile
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from io import BytesIO
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit
 
 ROOT=Path(__file__).resolve().parent
 CONFIG=json.loads((ROOT/'demo_config.json').read_text(encoding='utf-8'))
@@ -86,11 +87,37 @@ def run_case(case_id):
     raw_ref=json.dumps(ref,sort_keys=True,separators=(',',':'))
     return {'case_id':case_id,'replay_matches_reference':raw==raw_ref,'presentation':presentation(result),'result':result}
 
+# The single-page UI needs only its HTML and the explicitly configured
+# synthetic reference executions. Never translate an arbitrary URL to a path.
+STATIC_FILES = {'/': 'index.html', '/index.html': 'index.html'}
+STATIC_FILES.update(('/' + row['reference_file'], row['reference_file'])
+                    for row in CONFIG['cases'])
+
 class Handler(SimpleHTTPRequestHandler):
-    def translate_path(self,path):
-        path=urlparse(path).path
-        if path=='/': path='/index.html'
-        return str(ROOT/path.lstrip('/'))
+    def send_head(self):
+        # SimpleHTTPRequestHandler uses send_head for both GET and HEAD.
+        # An exact allowlist also disables generic directory and source serving.
+        try:
+            path = urlsplit(self.path).path
+            relative = STATIC_FILES.get(path)
+            if relative is None:
+                self.send_error(404)
+                return None
+            candidate = ROOT / relative
+            resolved = candidate.resolve(strict=True)
+            if (resolved != candidate or not resolved.is_relative_to(ROOT)
+                    or not resolved.is_file()):
+                self.send_error(404)
+                return None
+            data = resolved.read_bytes()
+        except (OSError, RuntimeError, ValueError):
+            self.send_error(404)
+            return None
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(str(resolved)))
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        return BytesIO(data)
     def send_json(self,obj,status=200):
         data=json.dumps(obj,ensure_ascii=False,indent=2).encode()
         self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Content-Length',str(len(data))); self.end_headers(); self.wfile.write(data)

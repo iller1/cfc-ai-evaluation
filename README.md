@@ -34,31 +34,17 @@ Operationally, a generated candidate does not by itself authorize a change to ve
 
 The logical implication itself is elementary and is not presented as a claim of mathematical novelty. The contribution of the note is its explicit role as a compact architectural state-control invariant within CFC.
 
-## CFC Demonstrator v1.0
+## CFC Demonstrator v1.0.1
 
-The final public Demonstrator v1.0 release is published over the frozen CFC execution track.
+**Security update.** The v1.0 browser server is superseded. Stop any earlier server and use the [patched source](demonstrator/) in a fresh directory on loopback. See the [local instructions](demonstrator/README.md).
 
-`INPUT / EVIDENCE STATE → MODEL CONCLUSION → CFC CHECK → ALLOW / STOP + CLAIM STATE + REASON`
+The HTTP regression passed 38 checks on Linux. Release verification covered 109 manifest entries, 10 live replays, custom cases and reviewer A/B. The frozen Anchor is unchanged.
 
-Final validation before publication included:
+### Historical v1.0 release
 
-- manifest: 108/108 files PASS
-- preset replay: 10/10 PASS
-- custom regression: PASS
-- reviewer A/B: PASS
-- frozen CFC Anchor wheel identity: PASS
 
-The final release asset is:
 
-`CFC_DEMONSTRATOR_v1.0.zip`
-
-SHA-256:
-
-`d4c46d435994a291cf09cc9ca880be06bd4271c83e2875f9fbf3f887bd08ae28`
-
-### Demonstrator links
-
-- [Final CFC Demonstrator v1.0 release](https://github.com/iller1/cfc-ai-evaluation/releases/tag/cfc-demonstrator-v1.0)
+- [Archived v1.0 record — do not run this browser server](https://github.com/iller1/cfc-ai-evaluation/releases/tag/cfc-demonstrator-v1.0)
 - [Demonstrator source](demonstrator/)
 - [Reconciliation status](demonstrator/RECONCILIATION_STATUS.md)
 - [Historical RC1 release](https://github.com/iller1/cfc-ai-evaluation/releases/tag/cfc-demonstrator-v1.0-rc1)
