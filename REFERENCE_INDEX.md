@@ -8,8 +8,9 @@ This is a **navigation-only index**. Entries retain the claim boundaries stated 
 
 - [CFC project overview](README.md)
 - [Project status and frozen boundaries](PROJECT_STATUS.md)
-- [Demonstrator v1.0](demonstrator/README.md) — presentation/replay over frozen CFC Anchor; internal validation is not independent replication
-- [Integration Layer](integration/README.md) — experimental usability path; external usability not yet verified
+- [Integration Layer — current RC6 status](integration/README.md) — bounded evaluation; public binary publication HOLD; external usability not yet verified
+- [RC6 candidate checkpoint](checkpoints/CFC_ENTERPRISE_PILOT_RC6_2026-12-18.md) and [Windows acceptance](checkpoints/CFC_ENTERPRISE_PILOT_RC6_WINDOWS_ACCEPTANCE_2026-12-18.md)
+- [Historical Demonstrator v1.0.1](demonstrator/README.md) — targeted security maintenance, not RC6; do not run earlier v1.0 or RC1 browser servers
 - [AI Evaluation & Assurance portfolio](https://github.com/iller1/ai-evaluation-portfolio)
 
 ## Reference shelf — frozen / historical

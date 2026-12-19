@@ -1,6 +1,6 @@
 # CFC — AI Evaluation & Control Framework
 
-> **Quick navigation (November 2026):** [Demonstrator](demonstrator/README.md) · [Frozen/project status](PROJECT_STATUS.md) · [Integration Layer](integration/README.md) · [Reference shelf: preserved older work](REFERENCE_INDEX.md) · [AI evaluation portfolio](https://github.com/iller1/ai-evaluation-portfolio)
+> **Quick navigation (updated 19 December 2026):** [Demonstrator](demonstrator/README.md) · [Frozen/project status](PROJECT_STATUS.md) · [Integration Layer](integration/README.md) · [Reference shelf: preserved older work](REFERENCE_INDEX.md) · [AI evaluation portfolio](https://github.com/iller1/ai-evaluation-portfolio)
 >
 > **Evidence boundary:** CFC Anchor and Operator Wrapper remain frozen. Experimental integrations are not production authorization systems. Archived materials stay at their existing paths; none were deleted or moved.
 
@@ -10,6 +10,18 @@ CFC is an experimental framework focused on one narrow reliability question:
 > Does the available evidence and current system state actually justify a definitive conclusion?
 
 It is not presented as a general AI-safety system, a production-ready enterprise control layer, or a replacement for model evaluation, factuality testing, or domain review.
+
+## Start here — three productization tracks
+
+These are distinct experimental tracks built around the same frozen CFC foundation.
+
+| Track | Current disposition | Where to start |
+|---|---|---|
+| **CFC Integration** | Enterprise Pilot RC6 frozen for bounded synthetic evaluation; author-led Windows technical gate passed, independent human first-use remains open. **Public RC6 binary publication is on HOLD.** | [RC6 status and instructions](integration/README.md) · [Windows acceptance checkpoint](checkpoints/CFC_ENTERPRISE_PILOT_RC6_WINDOWS_ACCEPTANCE_2026-12-18.md) |
+| **CFC × HAWM — Document Chat** | Separate document-review prototype in development; current candidate is not approved for public distribution. The older reviewer package below is historical. | [Historical HAWM research and review materials](REFERENCE_INDEX.md#reference-shelf--cfc-x-hawm-experiments) |
+| **CFC Industrial** | Planned configurable integration and simulated process demonstrator. No industrial release or operational control approval. | [Project status](PROJECT_STATUS.md) |
+
+**For prospective testers:** the existing public Integration v0.4 RC1 and Enterprise Pilot RC2 are earlier candidates, not RC6. Do not use those packages as the current independent first-use test candidate. The standalone Demonstrator v1.0.1 fixes the original static-file exposure but does not include all subsequent RC6 input-validation and HTTP hardening. Do not run Demonstrator v1.0 or its historical RC1 browser server. No published package authorizes operational decisions or production use.
 
 ## CFC Minimal Commit Invariant — Technical Note v1.0
 
@@ -36,7 +48,7 @@ The logical implication itself is elementary and is not presented as a claim of 
 
 ## CFC Demonstrator v1.0.1
 
-**Security update.** The v1.0 browser server is superseded. Stop any earlier server and use the [patched source](demonstrator/) in a fresh directory on loopback. See the [local instructions](demonstrator/README.md).
+**Historical security maintenance release.** v1.0.1 supersedes the v1.0 browser server for its reported static-file issue. It is not the current RC6 pilot and does not include subsequent input-validation or HTTP-boundary hardening. Do not use v1.0 or RC1 browser servers; do not use v1.0.1 for current custom-input reliability evaluation. [Historical source and instructions](demonstrator/README.md).
 
 The HTTP regression passed 38 checks on Linux. Release verification covered 109 manifest entries, 10 live replays, custom cases and reviewer A/B. The frozen Anchor is unchanged.
 
@@ -93,11 +105,9 @@ the Demonstrator v1.0 release.
 
 A separate experimental integration layer is being developed over the frozen Anchor to reduce first-use friction without modifying controller behavior.
 
-Current release candidate:
+Current bounded evaluation candidate: **CFC Enterprise Pilot RC6 / Integration Layer 0.4.1rc4**. See the [frozen RC6 checkpoint](checkpoints/CFC_ENTERPRISE_PILOT_RC6_2026-12-18.md). RC6 is not currently a public binary release. The earlier v0.4 RC1 and RC2 Releases are preserved as historical artifacts.
 
-`CFC Integration Layer v0.4 RC`
-
-The RC provides:
+The Integration Layer provides:
 
 - installable Python integration package
 - three-line Python API
@@ -130,7 +140,7 @@ An isolated guarded HAWM candidate rejected a deliberately mislabeled synthetic 
 
 - [Read Mapping Guard v0 technical report, local outputs and non-claims](replication/cfc-hawm-281br-mapping-guard/README.md)
 
-## HAWM + CFC Chat Prototype v0.4.2 — external reviewer package
+## HAWM + CFC Chat Prototype v0.4.2 — historical external reviewer package
 
 A separate experimental HAWM + CFC chat prototype is available for a bounded independent replay. It is a state-aware conversation shell around an unchanged frozen CFC Anchor checkpoint.
 
@@ -147,7 +157,7 @@ Contained hardened prototype SHA-256:
 
 `2ceb687004485c8aeef93150f80a0a6675185e403767a3163c1de51177d95a09`
 
-The package is intended for a short independent replay of a bounded wrapper/integration checkpoint. It does **not** claim production readiness, arbitrary natural-language semantic mapping, real-world source independence, universal correctness, or independent validation until an outside reviewer actually performs and reports the replay.
+This historical package was intended for a short independent replay of a bounded wrapper/integration checkpoint. It is not the current Document Chat candidate. It does **not** claim production readiness, arbitrary natural-language semantic mapping, real-world source independence, universal correctness, or independent validation until an outside reviewer actually performs and reports the replay.
 
 ## Validation boundary
 

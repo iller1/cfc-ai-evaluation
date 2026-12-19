@@ -20,9 +20,12 @@ Could the same failure mode be represented more simply or more robustly?
 How does this compare with existing LLM or agent evaluation approaches?
 Current review stage
 
-The current frozen baseline is:
+The frozen components are distinct:
 
-CFC v1.23
+- Operator Wrapper v1.23 (behavioral baseline)
+- CFC Anchor 0.2.90rc1 (executable controller)
+
+For the separate bounded integration candidate, see [RC6 status](integration/README.md) and the [RC6 Windows checkpoint](checkpoints/CFC_ENTERPRISE_PILOT_RC6_WINDOWS_ACCEPTANCE_2026-12-18.md). Do not use historical public release assets as a substitute for RC6.
 
 The baseline is not being modified during the current external validation stage.
 

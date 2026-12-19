@@ -1,5 +1,14 @@
 # CFC Project Status
 
+## Public evaluation status — 19 December 2026
+
+- **Integration:** RC6 is the frozen bounded synthetic candidate (Integration 0.4.1rc4). [Candidate freeze](checkpoints/CFC_ENTERPRISE_PILOT_RC6_2026-12-18.md) and [author-led Windows acceptance](checkpoints/CFC_ENTERPRISE_PILOT_RC6_WINDOWS_ACCEPTANCE_2026-12-18.md) are public records, not downloadable release assets. Independent human first-use testing is open; public binary release and company distribution remain HOLD pending a separate decision.
+- **Document Chat:** separate candidate under technical review; no public current demo acceptance. Older HAWM packages are historical.
+- **Industrial:** planned simulated demonstrator and configurable adapters; no release or real industrial actuation authorization.
+- **Public legacy releases:** Integration v0.4 RC1 / Enterprise Pilot RC2 are historical; do not use them for RC6 testing. Demonstrator v1.0.1 is a targeted static-file security maintenance release, not equivalent to the later RC6 hardened demonstrator. Do not run the v1.0 or RC1 historical browser servers.
+
+The records below retain the past engineering results and boundaries; no frozen component, result or release asset is modified by this navigation update.
+
 ## Research checkpoint — 11 December 2026
 
 The frozen public baselines and released Demonstrator remain unchanged. A separate bounded research workstream is examining the distinction between authorized execution, observed effects and evidence-supported decision closure. This work is not operationally integrated into the public controller or the Integration Layer.
@@ -12,7 +21,7 @@ The public project's validation priorities and claim boundaries below remain in 
 
 CFC is currently in the external validation, controlled-study preparation, and bounded productization stage.
 
-The final CFC Demonstrator v1.0 GitHub release has been published. Independent review, confirmatory causal evaluation, external replication, and external usability testing remain open.
+The historical CFC Demonstrator v1.0 release was published, followed by targeted maintenance release v1.0.1. Refer to the public evaluation status above before selecting any executable package. Independent review, confirmatory causal evaluation, external replication, and external usability testing remain open.
 
 ## Frozen / closed baselines
 
@@ -39,7 +48,7 @@ The final v1.0 package was validated with:
 - custom regression: PASS;
 - reviewer A/B: PASS.
 
-Final public release:
+Historical v1.0 public release (**do not run its browser server**):
 
 `https://github.com/iller1/cfc-ai-evaluation/releases/tag/cfc-demonstrator-v1.0`
 
@@ -51,11 +60,11 @@ Release asset SHA-256:
 
 A separate productization track now exists over the frozen Anchor. It does not modify CFC Anchor or Operator Wrapper.
 
-Current integration candidate:
+Historical public integration candidate (superseded for current evaluation by RC6):
 
 `CFC Integration Layer v0.4 RC`
 
-Local RC validation includes:
+Historical local RC validation includes:
 
 - internal manifest: PASS;
 - frozen Anchor identity: PASS;
@@ -109,7 +118,7 @@ Its purpose is to add a specific control layer around unsupported closure.
 
 **Frozen Operator Wrapper baseline:** v1.23  
 **Frozen executable controller checkpoint:** CFC Anchor 0.2.90rc1  
-**Demonstrator status:** v1.0 RELEASED  
-**Integration status:** v0.4 RC; external usability NOT YET VERIFIED  
+**Demonstrator status:** v1.0 archived; v1.0.1 targeted security maintenance; RC6 Pilot Patch 4 retained in frozen candidate  
+**Integration status:** RC6 frozen, public binary release HOLD; external usability NOT YET VERIFIED  
 **Project stage:** External validation / controlled-study preparation / bounded productization  
 **Author:** Krzysztof Śliwka

@@ -22,6 +22,6 @@ What I need back is:
 
 Failures and slow attempts are useful evidence and should be preserved rather than retried until a PASS is obtained.
 
-If you would like to test it, use the frozen v0.4 RC associated with the current Integration Layer test package and follow the supplied instructions exactly.
+If you would like to test it, contact the project author for the frozen Enterprise Pilot RC6 package when distribution is authorized. See the [current RC6 status](README.md) and its pinned archive digest. Do not download the historical v0.4 RC1 or RC2 release instead. The RC6 public binary is not presently published. Follow the exact supplied instructions, use synthetic inputs only, and preserve installation failures and fallback attempts separately.
 
 See [USABILITY_TESTS.md](USABILITY_TESTS.md) for the scoring boundary.
