@@ -1,0 +1,8 @@
+# CP-15 threat model
+
+- **Trust boundary:** Trusted Python same-interpreter policy/control plane versus normal stdlib object-copy and pickle pathways. A caller may possess a policy reference and invoke standard copy/serialization APIs.
+- **Previously observed failure:** an unregistered shallow `PolicyState` copy shares an admin capability and mutable dictionaries while bypassing CP-14's constructor. Identity of a live policy can diverge from registration ownership.
+- **Target:** deny attempts through supported stdlib dispatch *before* a second policy can be constructed, without changing the original object's state or disrupting authorized future operations.
+- **Non-goals:** Full sandboxing against code able to inspect/alter private fields, subclass/monkey-patch behavior, fabricate an instance via `__new__`, replace CP-15 implementation, install custom serializers, or corrupt class-level registries. `pickle.loads` of attacker-chosen bytes is not a safe input path and is not added to the interface.
+- **Integrity claims:** No claim that any record is true or that CP-15 proves a remote read; original provenance signature verification remains independent. The denial addresses the local policy lifecycle only.
+- **Residual risks:** Cross-process capability reservation, system restart/persistence, private-memory access, service auth, hostile runtime code, and external-source trust remain unmodeled.

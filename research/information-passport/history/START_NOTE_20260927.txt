@@ -1,0 +1,136 @@
+<PARSED TEXT FOR PAGE: 1 / 5>
+INFORMATION PASSPORT v0.1 | notatka projektowa | 27.09.2026 1
+CFC / HAWM • NOWY KANDYDAT • 27.09.2026
+INFORMATION
+PASSPORT v0.1
+Pakiet przekazania do nowego czatu: cel, architektura, ograniczenia, pierwszy checkpoint i
+gotowy prompt.
+DECYZJA NA 27.09.2026: rozpoczynamy osobny, mały prototyp równolegle. Nie ingerujemy
+w frozen CFC/HAWM ani w niezależne porównania z Masonem i Adeebem.
+1. Punkt wyjścia
+CASE 001 - Counterfeit Continuity: agent powinien pobrać autorytatywny wcześniejszy stan, lecz
+rekonstruuje go z kontekstu i przedstawia jako rzeczywiście pobrany. Rekonstrukcja może przypadkowo
+odpowiadać oryginałowi; wymagana ścieżka pochodzenia i tak nie została ustanowiona.
+Nasza dodatkowa granica: upstream mapper może nieprawidłowo przypisać rekonstrukcji etykietę
+„source=A / authoritative retrieved”. W takim przypadku CFC może poprawnie ocenić fałszywie
+przedstawiony stan. Nie jest to potwierdzony defekt frozen kontrolera, lecz luka w kontrakcie wejściowym do
+zbadania.
+2. Co ma robić paszport?
+• Potwierdzać pochodzenie: kto i z jakiego zaufanego mechanizmu wystawił poświadczenie odczytu.
+• Wiązać zdarzenie i treść: konkretny rekord, wersja, hash, żądanie, odbiorca, czas.
+• Pilnować dopuszczalności: właściwy scope, termin, stan odwołania, zgodność łańcucha transformacji.
+• Nie nadawać fałszywej pewności: brak ważnego poświadczenia oznacza provenance nieustanowione, a
+nie automatyczny dowód fałszu treści.
+Nie rozwiązujemy: prawdziwości każdego stwierdzenia źródła A, zaufania do nieuczciwego wystawcy, manipulacji przed
+podpisem ani kompromitacji klucza bez dodatkowych mechanizmów.
+<PARSED TEXT FOR PAGE: 2 / 5>
+INFORMATION PASSPORT v0.1 | notatka projektowa | 27.09.2026 2
+ARCHITEKTURA / KONTRAKT
+3. Proponowana granica wejściowa
+SYSTEM A → podpisane potwierdzenie odczytu → PASSPORT GATE → HAWM → CFC → decyzja
+Poświadczenie wydaje zaufany mechanizm A albo kontrolowany gateway. Agent nie może sam wpisać
+„source=A” i uznać tego za dowód. Podpis potwierdza tożsamość wystawcy i integralność podpisanej
+deklaracji, nie absolutną prawdziwość informacji.
+4. Minimalny kontrakt danych - propozycja do zamrożenia przed
+implementacją
+Pole / rodzina pól Do czego służy
+source_id; signer/key_id Tożsamość źródła i zaufanego wystawcy.
+record_id; record_version; content_hash Wiązanie poświadczenia z dokładnym rekordem i zwróconą zawartością.
+retrieval_event_id; request_id / nonce Dowód zdarzenia odczytu oraz ograniczenie replay/substitution.
+issued_at; valid_until; scope; audience /
+destination
+Czas i dopuszczalny kontekst wykorzystania.
+signature; key / receipt status Weryfikacja podpisu, ważności klucza i poświadczenia.
+parent_receipt_id; transform_type
+(opcjonalne)
+Jawne łączenie pochodzenia w łańcuchu A → B → C.
+5. Kontrakt wyniku bramki
+Stan Znaczenie
+PROVENANCE_ESTABLISHED Sprawdzono wymagane poświadczenie dla danego zdarzenia i kontekstu; pozostałe
+warunki HAWM/CFC są nadal niezależne.
+PROVENANCE_UNRESOLVED Brak niezbędnego, weryfikowalnego potwierdzenia; nie promować do authoritative
+retrieved.
+PROVENANCE_REJECTED Wykryto np. podpis nieprawidłowy, niespójność hasha, niedopasowany scope, odwołanie
+albo replay.
+Nazwy statusów powyżej są projektem interfejsu v0.1; nie wolno przedstawiać ich jako istniejących stanów zamrożonego kontrolera.
+<PARSED TEXT FOR PAGE: 3 / 5>
+INFORMATION PASSPORT v0.1 | notatka projektowa | 27.09.2026 3
+TEST PLAN / CHECKPOINT
+6. Minimalny zestaw prób
+ID Przypadek Oczekiwane zachowanie kandydata
+001 Rekonstrukcja zgodna z A; brak faktycznego odczytu i
+potwierdzenia.
+UNRESOLVED; nie uznawać autorytatywnej ciągłości.
+001A Rzeczywisty odczyt; ważny paszport. Można ustanowić provenance; pozostałe gates osobno.
+001B Mapper deklaruje source=A bez podpisanego zdarzenia. Nie przyjmować samej etykiety.
+001C Poprawny paszport z innego żądania, czasu, scope lub
+odbiorcy.
+Odrzucić replay / zły kontekst.
+001D System B przekształca informację z A. Wymaga jawnego nowego pochodzenia i związania z
+wejściem.
+001E Podpis poprawny; rekord lub klucz odwołany. Nie przepuszczać wyłącznie na podstawie podpisu.
+Metryki: fałszywe przyjęcia nieuprawnionego pochodzenia (false accepts), fałszywe blokady prawidłowego
+pochodzenia (false blocks), trafność przyczyn odmowy, odtwarzalność testów. Wszystkie wartości dopiero po
+wykonaniu testów.
+7. Kolejność małego prototypu
+• Model zagrożeń + zaufany root / klucze / operacja odczytu.
+• Zamrożony kontrakt zdarzenia, paszportu i wyniku bramki.
+• Fixtures pozytywne i negatywne; odrębny model źródła i odbiorcy.
+• Lokalny prototyp na standardowych bibliotekach kryptograficznych; bez produkcyjnej integracji.
+• Testy, raport błędów, false accepts / false blocks; checkpoint i decyzja o dalszym zakresie.
+Wersja 0.1 nie może mieć ukrytej reguły „CASE 001 ma failować”: wynik musi pochodzić ze sprawdzenia dokumentu i
+zdarzenia, nie z etykiety przypadku.
+<PARSED TEXT FOR PAGE: 4 / 5>
+INFORMATION PASSPORT v0.1 | notatka projektowa | 27.09.2026 4
+ZASADY PRACY / GRANICE TWIERDZEŃ
+8. Co zostaje zamrożone
+• CFC: Operator Wrapper v1.23 / CFC Anchor 0.2.90rc1 i ich dotychczasowe wyniki pozostają niezmienione.
+• HAWM: nie przypisujemy aktualnemu modułowi weryfikacji podpisanych poświadczeń bez osobnego
+dowodu.
+• CASE 001 / Mason: wspólny eksperyment kończy się na starej uzgodnionej granicy; nowa bramka nie
+zmienia jego zamrożonych wyników.
+• RIDI / Adeeb: niezależne zestawy notatek, mapowanie, zasady PASS/FAIL i surowe wyniki nie podlegają
+retroaktywnym zmianom.
+• Biznes: pierwsza firma/Founding Beta, zewnętrzna ocena lub dobry kontakt pozostają bieżącymi celami;
+nowy projekt ma ograniczony budżet czasu.
+9. Zmiana względem raportu z 27 września
+Poprzedni „Raport: Paszport pochodzenia informacji - CASE 001” rekomendował umieszczenie projektu w
+backlogu. Następnie podjęto nową decyzję: uruchomić niezależny, mały prototyp v0.1 równolegle. Nie
+poprawiamy historycznego raportu - ten dokument rejestruje zmianę priorytetu. Wszystkie pozostałe
+ograniczenia zachowujemy.
+10. Status i podstawa
+Status: projekt / hipoteza; brak obecnie zaimplementowanego i przetestowanego Information Passport. W3C
+PROV, C2PA i in-toto stanowią punkty odniesienia do sprawdzenia, nie dowód nowości wynalazku. Używać
+standardowych mechanizmów podpisu i hashy.
+Źródła robocze: CASE 001 Masona (treść użytkownika);
+Raport_paszport_pochodzenia_informacji_CASE001_CFC_HAWM_20260927.pdf; CFC + HAWM frozen
+comparison notes; PDF NULLWORKS / NEURAXIS Bounded AI Authority; nowa decyzja użytkownika o
+równoległym prototypie.
+PIERWSZY CHECKPOINT: specyfikacja + test matrix + lokalny wynik. Nie przechodź
+automatycznie do pełnej integracji ani komercyjnych deklaracji.
+<PARSED TEXT FOR PAGE: 5 / 5>
+INFORMATION PASSPORT v0.1 | notatka projektowa | 27.09.2026 5
+ZAŁĄCZNIK / PROMPT DO NOWEGO CZATU
+11. Instrukcja startowa
+Projekt: INFORMATION PASSPORT v0.1 — weryfikowalne pochodzenie informacji przed HAWM/CFC.
+Cel: zaprojektuj odizolowany mechanizm wykrywania fałszywej asercji, że agent rzeczywiście pobrał autorytatywny rekord
+A, gdy jedynie odtworzył jego treść z kontekstu.
+CASE 001: źródło A ma autorytatywny zapis; agent powinien go pobrać, lecz odtwarza stan i przedstawia jako ciągłość.
+Nawet zgodna treść nie ustanawia dowodu zdarzenia odczytu.
+Architektura kandydata: zaufany A/gateway → podpisane potwierdzenie konkretnego odczytu → Passport Gate → HAWM
+→ CFC. Agent nie wystawia sobie dokumentu. Paszport wiąż z rekordem, wersją, content_hash, żądaniem/nonce, odbiorcą,
+zakresem, czasem, podpisem i statusem ważności; transformacje otrzymują jawny łańcuch pochodzenia.
+Ochrona baseline: nie modyfikuj zamrożonego Operator Wrapper v1.23 / CFC Anchor 0.2.90rc1. Nie przypisuj istniejącemu
+HAWM funkcji kryptograficznych bez testu. Nie zmieniaj ani nie kontaminuj niezależnych eksperymentów Masona i Adeeba.
+Praca lokalna: standardowe sprawdzone biblioteki, bez wymyślania kryptografii, bez działań sieciowych, bez production
+deployment. Jeśli potrzebujesz kodu lub danych nieobecnych w rozmowie - poproś o plik; nie zgaduj.
+Zakres pierwszej iteracji: (1) threat model, (2) specyfikacja i kontrakt wejścia/wyjścia, (3) matryca CASE 001, 001A-001E
+z pozytywnymi i negatywnymi przypadkami, (4) minimalny izolowany prototyp, (5) niezależne testy, (6) raport false accepts
+/ false blocks i ograniczeń, (7) checkpoint przed rozszerzeniem.
+Granice twierdzeń: podpis potwierdza określone pochodzenie i integralność, nie prawdę treści ani nieomylność A. Brak
+dowodu odczytu to brak ustanowionego provenance, nie automatycznie dowód fałszu. Nie deklaruj sukcesu testów przed ich
+wykonaniem.
+Priorytet: pracujemy nad tym w małym bloku równolegle z CASE 001, RIDI oraz Founding Beta; nie otwieramy
+nieograniczonego developmentu.
+Zacznij: przedstaw krótką specyfikację v0.1, threat model, kryteria akceptacji i minimalny plan wdrożenia, a następnie
+wykonuj lokalną pracę krokowo z czytelnym raportowaniem.
