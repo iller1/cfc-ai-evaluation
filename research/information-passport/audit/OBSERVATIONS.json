@@ -1,0 +1,22 @@
+{
+  "project": "Information Passport",
+  "candidate": "CP-15",
+  "audit": "CP-15 Independent Audit",
+  "date": "2026-09-27",
+  "status": "CLOSED_NO_NEW_IN_SCOPE_FINDING",
+  "candidate_modified": false,
+  "candidate_regression": {"passed": 884, "total": 884},
+  "candidate_acceptance": {"matched": 36, "total": 36},
+  "prior_local_challenge": {"passed": 19, "total": 19},
+  "new_independent_tests": {"passed": 65, "total": 65, "controls": 62, "observations": 3},
+  "historical_cp14_payload": {"compared": 145, "altered_or_missing": 0},
+  "manifest_cp15": {"verified": 166, "total": 166},
+  "manifest_cp14": {"verified": 144, "total": 144},
+  "findings": [],
+  "observations": [
+    {"id":"O-CP15-01", "kind":"historical_reference", "description":"The original CP-14 policy still allows shallow copy; historical result is unchanged."},
+    {"id":"O-CP15-02", "kind":"intended_behavior", "description":"Shallow-copying an outer container retains a reference to the same policy, not a cloned policy."},
+    {"id":"O-CP15-03", "kind":"out_of_scope", "description":"Direct access to a policy object's private Python state remains available to code with sufficient in-process access."}
+  ],
+  "limits": ["bounded synthetic local tests", "no unrestricted hostile Python isolation", "no cross-process or durable-state guarantee", "no external system read or remote attestation verified", "not production security certification"]
+}

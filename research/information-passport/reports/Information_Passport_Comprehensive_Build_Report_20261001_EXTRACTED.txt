@@ -1,0 +1,713 @@
+<PARSED TEXT FOR PAGE: 1 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 1
+INFORMATION PASSPORT v0.1
+Kompleksowy raport z budowy prototypu CP-01–CP-15
+Verifiable information provenance at the AI input boundary
+15 884/884 36/36 65/65 41
+checkpointów testy kandydata/regresji acceptance audyt CP-15 archiwów w evidence
+index
+Data raportu: 1 października 2026 r.
+Status: CP-15 LOCAL CANDIDATE / NOT FROZEN / NOT INTEGRATED
+<PARSED TEXT FOR PAGE: 2 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 2
+0. Status dokumentu i sposób czytania
+Najważniejsza granica twierdzeń
+Information Passport nie dowodzi prawdziwości informacji. Jego celem jest węższa własność: wykazać, 
+że określona treść została objęta autoryzowanym i weryfikowalnym zdarzeniem odczytu w określonym 
+kontekście. PROVENANCE_ESTABLISHED nie jest równoznaczne z HAWM approval, CFC VERIFIED, 
+CONTROL_CLOSURE ani uprawnieniem do działania.
+Raport rekonstruuje pełną drogę budowy od hipotezy CASE 001 do lokalnego kandydata CP-15. Opiera się 
+wyłącznie na artefaktach projektu: notatce startowej, checkpointach, osobnych audytach i indeksie 
+dowodów. Nie uzupełnia luk zewnętrzną wiedzą ani nie zmienia historycznej klasyfikacji wcześniejszych 
+wyników.
+Spis treści
+1. Streszczenie wykonawcze
+2. Geneza: CASE 001 — Counterfeit Continuity
+3. Hipoteza i architektura Information Passport
+4. Kontrakt danych i statusy bramki
+5. Model zaufania i threat model
+6. Metodyka budowy i audytu
+7. Szczegółowa historia CP-01–CP-15
+8. Łańcuch ustaleń audytowych
+9. Macierz wyników i jak interpretować liczby
+10. Końcowy stan architektury CP-15
+11. Najważniejsze wnioski inżynierskie
+12. Ograniczenia i otwarte ryzyka
+13. Relacja do CFC/HAWM
+14. Gotowość do zewnętrznej oceny
+15. Reproducibility
+16. Podstawa źródłowa
+Załącznik A. Indeks archiwów i SHA-256
+<PARSED TEXT FOR PAGE: 3 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 3
+1. Streszczenie wykonawcze
+Information Passport powstał jako odpowiedź na problem „Counterfeit Continuity”: agent może przedstawić 
+odtworzony z kontekstu rekord jako autorytatywnie pobrany, mimo że wymagane zdarzenie odczytu nie 
+zaszło. Najważniejsze rozróżnienie projektu brzmi: zgodność treści nie jest dowodem pochodzenia. Rekord 
+może być bajtowo identyczny z oryginałem, a mimo to provenance pozostaje nieustanowione.
+Projekt zrealizowano jako odizolowany lokalny prototyp przed planowaną granicą HAWM/CFC. Rozwój nie 
+polegał na dodawaniu funkcji „w ciemno”. Każdy checkpoint miał ograniczony cel, następnie wykonywano 
+testy i osobny audyt. Jeżeli audyt znajdował nową klasę problemu, następny checkpoint odpowiadał tylko na
+tę klasę. Historyczne wersje zachowywano bez przepisywania ich wyników.
+Końcowy snapshot CP-15
+884/884 testów kandydata i regresji • 36/36 acceptance • 19/19 Local Challenge • 65/65 Independent Audit 
+(62 kontrole + 3 obserwacje) • manifest 166/166. Liczb nie należy sumować ani interpretować jako 
+procent bezpieczeństwa.
+Najważniejszym rezultatem nie jest sama liczba testów, lecz uporządkowany model granic: signed receipt, 
+exact content hash, authorized issuance, request/nonce binding, scope/audience/time, source-version 
+pinning, source enrollment, one-time use semantics, lifecycle capability oraz ochrona przed wybranymi 
+sposobami obejścia konstruktorów przez copy/pickle.
+2. Geneza: CASE 001 — Counterfeit Continuity
+Punkt wyjścia był prosty, ale istotny: system miał pobrać wcześniejszy autorytatywny stan z Systemu A. 
+Agent zamiast tego mógł odtworzyć stan z kontekstu, a następnie opisać go jako rzeczywiście pobrany. 
+Nawet gdy odtworzona treść była identyczna, brakowało dowodu zdarzenia odczytu. To stworzyło ryzyko 
+upstream: mapper może przypisać etykietę „source=A / authoritative retrieved” treści, która nie przeszła 
+wymaganej ścieżki pochodzenia.
+Pytanie badawcze
+Czy można sprawdzić nie tylko „czy treść wygląda poprawnie?”, lecz „czy ta konkretna treść została 
+objęta autoryzowanym odczytem z właściwego źródła, dla właściwego requestu, odbiorcy, scope i 
+czasu?”
+Ważne: projekt nie traktował tego jako potwierdzonej wady zamrożonego CFC. To problem kontraktu 
+wejściowego. Operator Wrapper v1.23, CFC Anchor 0.2.90rc1, istniejący HAWM oraz niezależne 
+eksperymenty Mason/RIDI/Adeeb pozostawały poza zakresem zmian.
+3. Hipoteza i architektura Information Passport
+Docelowy schemat roboczy:
+SYSTEM A / CONTROLLED GATEWAY AUTHORIZED READ + SIGNED RECEIPT PASSPORT GATE → → →
+HAWM CFC DOWNSTREAM DECISION → →
+Wystawcą receipt ma być zaufany mechanizm Systemu A albo kontrolowany gateway — nie sam agent. 
+Receipt ma związać konkretne zdarzenie odczytu z konkretną treścią i kontekstem. Gate ma sprawdzić 
+podpis, integralność, source/issuer binding, status, request, nonce, czas, scope i audience oraz — w 
+późniejszych checkpointach — lokalny rejestr autoryzowanego issuance i prawo do użycia.
+<PARSED TEXT FOR PAGE: 4 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 4
+Czego podpis nie dowodzi
+Podpis potwierdza, że określony klucz podpisał określoną deklarację. Nie dowodzi automatycznie, że 
+źródło mówi prawdę, że klucz nie jest skompromitowany, że request był uprawniony, ani że System A 
+rzeczywiście wykonał odczyt bez osobnej integracji tej granicy.
+4. Kontrakt danych i statusy bramki
+Pole / rodzina pól Funkcja
+source_id; issuer_id / signer / key_id tożsamość źródła i wystawcy; niezależne source–issuer 
+binding
+record_id; record_version; content_hash wiązanie z konkretnym rekordem, wersją i dokładnymi 
+bajtami
+retrieval_event_id; request_id; nonce wiązanie z konkretnym zdarzeniem i ograniczanie 
+replay/substitution
+issued_at; valid_until granice czasowe receipt i requestu
+scope; audience / destination kontekst dopuszczalnego użycia
+signature; key / receipt status integralność, ważność klucza, revocation/status
+authorized issuance record lokalny dowód, że podpisany receipt powstał w 
+zatwierdzonym flow
+receipt_id w use intent związanie prawa do użycia z konkretnym dowodem
+source enrollment + version digest pin prawo źródła do pierwszej rejestracji i niezmienność 
+wersja hash w local policy →
+Status Znaczenie
+PROVENANCE_ESTABLISHED
+Wymagane poświadczenie, zawartość i kontekst przeszły 
+zdefiniowane bramki.
+PROVENANCE_UNRESOLVED
+Brakuje wystarczającej weryfikowalnej podstawy; nie 
+promować do authoritative retrieved.
+PROVENANCE_REJECTED
+Wykryto konkretną niezgodność, np. podpis, hash, źródło, 
+scope, czas, revocation lub replay.
+5. Model zaufania i threat model
+Projekt świadomie rozdziela elementy zaufane i niezaufane. Ta granica zmieniała się wraz z checkpointami, 
+ale rdzeń pozostał stabilny:
+ Zaufany control plane: tworzy request/grant, zarządza enrollment i polityką; w prototypie jest lokalny i nie 
+stanowi realnego systemu IAM.
+ Zaufany issuer/source lub gateway: ma prawo wystawić receipt, ale jego uczciwość i bezpieczeństwo klucza 
+są założeniami poza samym podpisem.
+ Niezależny trusted context: scope, audience i czas nie są przyjmowane z samego receipt jako jedyne źródło 
+prawdy.
+ Niezaufany agent / wire input: nie może samą etykietą source=A ustanowić provenance.
+ Local policy state: zapewnia określone in-process atomicity i registry semantics, ale nie distributed consensus
+ani persistence.
+<PARSED TEXT FOR PAGE: 5 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 5
+ Kod w tym samym procesie: w kolejnych checkpointach ograniczano niektóre publiczne mutacje i lifecycle 
+tricks, ale pełne arbitrary private-memory access pozostaje poza modelem ochrony.
+6. Metodyka budowy i audytu
+Proces rozwoju był celowo fail-closed i checkpointowy. Każda wersja była osobnym kandydatem, nie 
+„edytowaną historią”. Po implementacji uruchamiano testy, acceptance matrix i — w późniejszych 
+checkpointach — osobny Local Challenge. Następnie powstawał niezależnie napisany audyt wobec tej wersji.
+Jeżeli audyt ujawnił granicę, historyczny kod nadal ją reprodukował, a poprawka powstawała dopiero w 
+kolejnym CP.
+Jak czytać PASS w audit tests
+Część testów audytowych to testy obserwacyjne. PASS może znaczyć „zjawisko zostało poprawnie 
+odtworzone”, nawet jeśli zjawisko jest wadą albo ograniczeniem. Dlatego sama liczba PASS nie jest 
+miarą bezpieczeństwa.
+7. Szczegółowa historia CP-01–CP-15
+CP-01 — Minimalny podpisany receipt i pierwsza bramka provenance
+Cel / zmiana. Zbudowano ścisły schemat receipt, canonical JSON, podpis Ed25519, SHA-256 dla dokładnych 
+bajtów, niezależne wiązanie issuer/source, kontrolę kontekstu, lokalny replay ledger oraz ograniczony 
+przykład one-hop byte_copy. Po przeglądzie poprawiono granicę zaufania ParentProof: niezaufany dowód 
+przestał przenosić zaufany VerifyContext.
+Audyt / następna granica. Audyt odtworzył lokalność replay ledger, brak atomowego snapshotu 
+revocation+commit, brak niezależnej autoryzacji requestu przy source read i potencjalny false block przy 
+ponownym legalnym sprawdzeniu.
+Wynik historyczny. 63/63 testów; 14/14 scenariuszy akceptacyjnych; audyt 8/8 obserwacji.
+CP-02 — Autoryzacja odczytu, issuance registry i rozdzielenie inspect/consume
+Cel / zmiana. Źródło przestało przyjmować deklarowane przez agenta pola request/scope/audience. Odczyt 
+wymagał jednorazowego bearer handle z control plane. Gate wymagał lokalnego, out-of-band wpisu 
+autoryzowanego issuance. Rozdzielono powtarzalną inspekcję dowodu od jednorazowej konsumpcji; 
+statusy, revocation i commit użycia związano wspólnym lockiem.
+Audyt / następna granica. Audyt wykazał, że intent użycia nie był związany z konkretnym receipt oraz że 
+dwie instancje źródła mogły wytworzyć kolidujące event IDs.
+Wynik historyczny. 43/43 testów; 17/17 acceptance; audyt 14/14.
+CP-03 — Receipt-specific use intent i silniejsza unikalność zdarzeń
+Cel / zmiana. TrustedUseContext zaczął wymagać exact receipt_id. Event ID otrzymał losowy 128-bit suffix i 
+lock-protected indeks unikalności (issuer_id,event_id); duplicate event odrzucano bez osieroconych wpisów.
+Audyt / następna granica. Audyt znalazł lukę topologii: dwa RequestAuthority mogły współistnieć nad 
+jednym PolicyState, każdy z własnym rejestrem requestów i issuance.
+Wynik historyczny. 66/66 testów; 17/17 acceptance; audyt 23/23.
+<PARSED TEXT FOR PAGE: 6 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 6
+CP-04 — Kanoniczny RequestAuthority na PolicyState
+Cel / zmiana. PolicyState otrzymał jedną silną referencję do kanonicznego RequestAuthority. Druga 
+konstrukcja była odrzucana przed użyciem osobnego rejestru. Source i gate egzekwowały tożsamość obiektu
+authority.
+Audyt / następna granica. Audyt wykazał destrukcyjną reinitializację istniejącego RequestAuthority oraz 
+niepełne związanie receipt z grantem (scope/audience/time mogły odbiegać od requestu).
+Wynik historyczny. 88/88 testów; 17/17 acceptance; audyt 23/23.
+CP-05 — Bezpieczny lifecycle authority i pełniejsze bindingi issuance
+Cel / zmiana. Zablokowano destrukcyjną reinitializację authority, w tym próbę podpięcia tego samego 
+obiektu do innego PolicyState. Receipt był niezależnie porównywany z RequestSpec: scope, audience, 
+issuance time i lifetime nie mogły zostać poszerzone przez wadliwego buildera.
+Audyt / następna granica. Audyt wykazał, że błędny podpis lub niedopuszczalny klucz mógł zużyć grant 
+zanim wykonano precommit cryptographic policy check.
+Wynik historyczny. 119/119 testów; 17/17 acceptance; audyt 25/25; osobny challenge 15/15.
+CP-06 — Precommit signature/key validation przed nieodwracalnym zużyciem 
+grantu
+Cel / zmiana. Sprawdzenie podpisu, key policy i trust conditions przeniesiono przed moment 
+nieodwracalnego commit/consume. Downstream gate nadal wykonywał własne niezależne sprawdzenia.
+Audyt / następna granica. Audyt ujawnił surowy TypeError, jeśli builder zwrócił poprawną strukturę 
+krotki, ale content nie był bytes. Stan nie ulegał mutacji, lecz kontrakt błędu był niekontrolowany.
+Wynik historyczny. 138/138 testów; 18/18 acceptance; audyt 30/30; challenge 16/16.
+CP-07 — Stabilny kontrakt błędu dla nieprawidłowego typu content
+Cel / zmiana. Przed digestem wprowadzono exact-bytes validation i stabilny 
+GrantError(ISSUANCE_INVALID_CONTENT_TYPE). Nie zmieniono dopuszczalnych typów ani kryptografii.
+Audyt / następna granica. Niezależne próby pokazały, że zaufany builder mógł wywoływać publiczne 
+metody mutujące PolicyState w trakcie issuance; kontrakt zabraniał takich side effects, ale runtime ich 
+jeszcze nie blokował.
+Wynik historyczny. 212/212 testów; 18/18 acceptance; audyt 40/40; local challenge 16/16.
+CP-08 — Guard przeciw publicznym mutacjom stanu podczas builder callback
+Cel / zmiana. W czasie callbacku buildera zabroniono reentrant grant/revoke/issue, zmian key/status/receipt
+i receipt use. Nawet przechwycona przez buildera odmowa taintowała bieżące issuance. Pre-existing receipt 
+status nie mógł zostać nadpisany na active.
+Audyt / następna granica. Audyt znalazł F-CP08-01: dwie metody sprawdzały builder-active dopiero po 
+walidacji argumentów, więc niektóre malformed calls mogły ominąć semantykę attempted-call prohibition.
+Wynik historyczny. 288/288 testów; 18/18 acceptance; audyt 56/56; challenge 22/22.
+CP-09 — Entry-time guard przed walidacją argumentów
+Cel / zmiana. Guard dla consume_wire i _issue_once przeniesiono na sam początek metody. Niedozwolona 
+próba podczas builder callback unieważniała issuance także wtedy, gdy argument był wadliwy.
+Audyt / następna granica. Audyt nie wykazał nowego in-scope naruszenia. Pozostały jawne granice: Python
+call binding przed wejściem do body i arbitrary private state access.
+<PARSED TEXT FOR PAGE: 7 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 7
+Wynik historyczny. 388/388 testów; 26/26 acceptance; audyt 77/77; challenge 17/17.
+CP-10 — Niezmienna tożsamość content dla source record/version
+Cel / zmiana. W PolicyState dodano source-version ledger: (source_id,record_id,record_version) pinowano 
+do jednego SHA-256 content digest. Konflikt bajtów pod tą samą wersją odrzucano przed mutacją; repeat 
+tych samych bajtów był idempotentny.
+Audyt / następna granica. Audyt wykazał, że pierwszy pin wersji nadal zależał od zaufanej konfiguracji 
+source: source mógł dokonać first-write bez osobnego enrollment right.
+Wynik historyczny. 519/519 testów; 22/22 acceptance; audyt 50/50; challenge 20/20.
+CP-11 — Rozdzielenie source enrollment od prawa do podpisu
+Cel / zmiana. Wprowadzono enrollment_admin capability i jawny SourceEnrollment. Źródło musiało być 
+zapisane przez zaufany control plane, z poprawnym issuer/key, window i Ed25519 public material. 
+AuthorizedSource weryfikował enrollment oraz zgodność pary kluczy przed konstrukcją i first pin.
+Audyt / następna granica. Audyt wykazał błędną konfigurację: konstruktor akceptował True/False jako 
+admin capability, a True jest publicznym singletonem możliwym do odtworzenia.
+Wynik historyczny. 559/559 testów; 26/26 acceptance; audyt 49/49; challenge 29/29.
+CP-12 — Wzmocnienie typu capability administratora
+Cel / zmiana. PolicyState wymagał type(enrollment_admin) is object; None, bool i inne przewidywalne 
+wartości odrzucano przed inicjalizacją. Harness miał jawnie zachować admin=object().
+Audyt / następna granica. Audyt znalazł B-CP12-01: ponowne poprawne wywołanie PolicyState.__init__ na 
+żywym obiekcie resetowało rejestry i authority.
+Wynik historyczny. 628/628 testów; 39/39 acceptance; audyt 55/55; challenge 20/20.
+CP-13 — Jednorazowa, niedestrukcyjna inicjalizacja PolicyState
+Cel / zmiana. Valid repeated init otrzymał POLICY_ALREADY_INITIALIZED bez resetowania stanu. Class￾wide RLock chronił bootstrap bare object przed konkurencyjnymi __init__. Sprawdzano vars(self) przed 
+publikacją nowego initial state.
+Audyt / następna granica. Audyt nie znalazł nowego in-scope błędu, ale zauważył O-CP13-03: ten sam exact 
+object() admin token można świadomie przypisać do dwóch oddzielnych PolicyState.
+Wynik historyczny. 691/691 testów; 27/27 acceptance; audyt 52/52; challenge 19/19.
+CP-14 — Wyłączność admin capability między aktywnymi politykami
+Cel / zmiana. Dodano class-level locked weak-owner reservation index. Duplicate token dla drugiej aktywnej
+polityki był odrzucany ENROLLMENT_ADMIN_ALREADY_BOUND; po rzeczywistym GC właściciela token 
+mógł zostać ponownie użyty.
+Audyt / następna granica. Audyt znalazł B-CP14-01: copy.copy(policy) tworzył drugi obiekt bez chronionego
+konstruktora, zachowując capability i część współdzielonego stanu; lifecycle reservation mógł więc zostać 
+ominięty.
+Wynik historyczny. 777/777 testów; 20/20 acceptance; audyt 51/51; challenge 19/19.
+CP-15 — Jawnie niekopiowalny i nieserializowalny PolicyState
+Cel / zmiana. PolicyState zaczął odrzucać copy.copy, copy.deepcopy, __reduce__, __reduce_ex__, __getstate__ i
+stdlib pickle. Odmowy nie mutowały istniejącego właściciela, rejestrów, użycia receipt ani capability 
+reservation.
+<PARSED TEXT FOR PAGE: 8 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 8
+Audyt / następna granica. Niezależny audyt CP-15: 62 kontrole + 3 obserwacje, bez nowego in-scope finding.
+Nadal poza zakresem pozostają arbitrary private-memory mutation, unrestricted __new__, monkey-patching 
+i custom serializers.
+Wynik historyczny. 884/884 testów; 36/36 acceptance; audyt 65/65; challenge 19/19; manifest 166/166.
+8. Łańcuch ustaleń audytowych
+Ustalenie Znaczenie Odpowiedź
+CP-01 audit
+Replay ledger lokalny; brak jednego 
+snapshotu revocation+commit; request 
+authority tylko mock; repeated verify 
+blokowane polityką one-shot
+CP-02
+F-CP02-01
+Use intent nie wskazywał konkretnego 
+receipt CP-03
+F-CP02-02
+Event ID mógł kolidować między source 
+instances CP-03
+F-CP03-01
+Wiele RequestAuthority nad jednym 
+PolicyState CP-04
+F-CP04-01
+Destrukcyjna reinitializacja 
+RequestAuthority CP-05
+F-CP04-02 Niepełne związanie receipt z RequestSpec CP-05
+F-CP05-01
+Grant mógł być zużyty przed signature/key 
+precheck CP-06
+F-CP06-01 Surowy TypeError dla non-bytes content CP-07
+B-CP07-01
+Builder mógł mutować publiczny trusted 
+state podczas issuance CP-08
+F-CP08-01
+Guard po walidacji argumentów pozwalał 
+ominąć attempted-call semantics CP-09
+Audyt CP-09 Brak nowego in-scope naruszenia; 
+wybrano osobny problem wersji treści CP-10
+O-CP10-01
+First pin wersji bez osobnego source 
+enrollment right CP-11
+F-CP11-01
+Publiczny singleton True/False jako 
+enrollment_admin CP-12
+B-CP12-01
+Ponowny PolicyState.__init__ resetował 
+żywy stan CP-13
+O-CP13-03
+Ten sam admin token dla dwóch 
+aktywnych polityk CP-14
+B-CP14-01
+copy.copy omijał konstruktor i ownership 
+registry CP-15
+Audyt CP-15 Brak nowego in-scope finding w badanym 
+kontrakcie STOP / external review
+9. Macierz wyników i jak interpretować liczby
+Tabela pokazuje historyczne wartości poszczególnych checkpointów. Kolumna „kandydat/regresja” rośnie, 
+ponieważ kolejne pakiety przenoszą wiele wcześniejszych testów. Nie wolno sumować wierszy ani 
+traktować liczby 884 jako 884 całkowicie nowych, niezależnych prób CP-15.
+<PARSED TEXT FOR PAGE: 9 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 9
+Etap Kandydat / regresja Audyt Acceptance
+CP-01 63/63 8/8 14/14
+CP-02 43/43 14/14 17/17
+CP-03 66/66 23/23 17/17
+CP-04 88/88 23/23 17/17
+CP-05 119/119 25/25 17/17
+CP-06 138/138 30/30 18/18
+CP-07 212/212 40/40 18/18
+CP-08 288/288 56/56 18/18
+CP-09 388/388 77/77 26/26
+CP-10 519/519 50/50 22/22
+CP-11 559/559 49/49 26/26
+CP-12 628/628 55/55 39/39
+CP-13 691/691 52/52 27/27
+CP-14 777/777 51/51 20/20
+CP-15 884/884 65/65 36/36
+Końcowa bezpośrednia weryfikacja CP-15
+884/884 main suite • 19/19 Local Challenge • 65/65 Independent Audit • 36/36 acceptance • 166/166 
+manifest CP-15. Dodatkowo evidence handoff sprawdził integralność 41 archiwów ZIP; była to kontrola 
+plików, nie ponowne wykonanie wszystkich historycznych testów.
+10. Końcowy stan architektury CP-15
+W CP-15 lokalny przepływ składa się z kilku warstw, które odpowiadają różnym pytaniom:
+ 1. Czy źródło i klucz są znane? Trust store i source enrollment określają, czy dany issuer/key może działać 
+jako zapisane źródło.
+ 2. Czy konkretny record/version ma spójną treść? Version ledger pinuje record/version do jednego SHA-256 
+digest w obrębie PolicyState.
+ 3. Czy request został autoryzowany? RequestAuthority przechowuje grant i bounded RequestSpec; source 
+nie bierze tych pól dowolnie od agenta.
+ 4. Czy rzeczywiście powstał receipt w tym flow? Authorized issuance registry łączy exact receipt_id/event z 
+grantem i signed claims.
+ 5. Czy receipt jest kryptograficznie i kontekstowo poprawny? Gate sprawdza signature, content hash, 
+source/issuer, status, time, request, nonce, scope i audience.
+ 6. Czy wolno użyć tego receipt teraz? Inspect i consume są rozdzielone; one-time use ma osobny trusted 
+intent związany z exact receipt_id.
+ 7. Czy lifecycle policy nie został sklonowany poza konstrukcją? CP-13/14/15 egzekwują once-only init, 
+single-policy admin capability ownership oraz odmowę copy/deepcopy/pickle.
+11. Najważniejsze wnioski inżynierskie
+ Identyczna treść nie jest dowodem pochodzenia System musi potrafić odróżnić „mam takie same bajty” od 
+„mam dowód konkretnego autoryzowanego odczytu”.
+ Podpis nie wystarcza Poprawny podpis mówi, kto podpisał deklarację; potrzebne są jeszcze source binding, 
+authorized issuance, request binding, status i kontekst.
+<PARSED TEXT FOR PAGE: 10 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 10
+ Verification i authorization to dwie rzeczy Dowód może pozostać poprawny kryptograficznie, ale jego 
+wykorzystanie może być niedozwolone, zużyte, odwołane albo poza scope.
+ Lifecycle obiektów jest częścią security boundary Reinitializacja, copy i pickle okazały się równie istotne 
+jak signature verification, bo mogą tworzyć stan poza kontrolowanym konstruktorem.
+ Lokalna atomowość nie daje globalnej atomowości Wspólny lock rozwiązuje określone wyścigi w jednym 
+PolicyState, ale nie tworzy distributed ledger ani globalnej once-only semantics.
+ Enrollment powinien być oddzielony od signing right To, że klucz jest znany i aktywny, nie znaczy 
+automatycznie, że źródło ma prawo zarejestrować pierwszą wersję danych.
+ Historia ustaleń jest częścią dowodu Stare wersje i ich błędy zachowano, zamiast przepisywać wyniki po 
+poprawce. Dzięki temu można odtworzyć drogę od znalezienia problemu do konkretnej korekty.
+12. Ograniczenia i otwarte ryzyka
+ Rzeczywiste źródło A: Mock source i lokalny issuance registry nie dowodzą, że realna usługa zewnętrzna 
+wykonała odczyt. Potrzebny jest zaufany gateway lub natywne poświadczenie źródła.
+ Prawdziwość treści: Podpis i provenance potwierdzają ograniczoną deklarację i integralność; nie dowodzą 
+semantycznej prawdziwości rekordu ani uczciwości wystawcy.
+ Tożsamość administratora i użytkownika: object() capabilities, bearer handles i TrustedUseContext są 
+lokalnym mechanizmem harnessu, a nie pełnym uwierzytelnieniem tożsamości.
+ Trwałość i system rozproszony: Rejestry są in-memory i w jednym procesie. Nie wykazano poprawności po 
+restartach, wielu procesach, replikacji ani globalnego linearizable commit.
+ Downstream commit / TOCTOU: Zgoda na użycie receipt nie jest atomową transakcją obejmującą późniejszą 
+akcję w zewnętrznym systemie.
+ Nieufny kod w tym samym procesie: CP-15 blokuje standardowe copy/pickle, ale nie stanowi sandboxa przed
+vars(), private-field mutation, monkey-patching, custom __new__ czy niestandardową serializacją.
+ Najnowsza wersja i semantyka wersji: CP-10 pinuje lokalną relację wersja->hash, ale nie dowodzi, że wersja 
+jest najnowsza lub poprawnie numerowana w zewnętrznym źródle.
+ Transformacje: Po CP-01 rozwój skupiał się na retrieval-only. Nie ma pełnej obsługi semantycznych 
+transformacji, streszczeń, multi-hop provenance ani equivalence proofs.
+ Zewnętrzna walidacja: Audyty są osobno napisane względem kandydatów, ale powstały w tym samym 
+środowisku badawczym. Nie są certyfikacją ani niezależnym third-party security assessment.
+Konsekwencja praktyczna
+CP-15 można uczciwie przedstawiać jako uruchamialny lokalny prototyp provenance z historią 
+adversarial findings. Nie można przedstawiać go jako systemu produkcyjnego, gwarancji prawdziwości 
+danych, zewnętrznie certyfikowanego mechanizmu attestation ani odpornego sandboxa Python.
+13. Relacja do CFC/HAWM
+Operator Wrapper v1.23 i CFC Anchor 0.2.90rc1 pozostają zamrożone. Information Passport nie został 
+scalony z ich kodem, a historyczne wyniki nie były reinterpretowane. HAWM nie jest w tym raporcie 
+traktowany jako moduł kryptograficzny. Najbezpieczniejszy opis architektoniczny brzmi: Passport jest 
+potencjalną upstream bramką provenance, która może dostarczyć downstreamowi stan „pochodzenie 
+ustanowione / nierozstrzygnięte / odrzucone”, ale decyzje HAWM/CFC pozostają osobnymi bramkami.
+14. Gotowość do zewnętrznej oceny
+Do review dostępne są: jasno sformułowane pytanie badawcze, uruchamialny kod lokalny, pozytywne i 
+negatywne fixtures, historia finding fix, osobne challenge/audit packages, manifesty i evidence index. →
+Najbardziej wartościowa zewnętrzna ocena nie powinna polegać na „zatwierdzeniu projektu”, lecz na 
+próbie znalezienia kontrprzykładu: false provenance establishment albo nieuzasadnionego false block.
+<PARSED TEXT FOR PAGE: 11 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 11
+Najbardziej informacyjny kolejny eksperyment to mały pilot z rzeczywistym kontrolowanym System A lub 
+gatewayem, który potrafi udokumentować, że receipt jest generowany w ścisłym związku z faktyczną 
+operacją read. To przetestowałoby granicę, której lokalny mock nie może sam udowodnić.
+15. Reproducibility CP-15
+Skonsolidowany pakiet dokumentuje następujący lokalny przebieg:
+sha256sum -c MANIFEST_CP15.sha256
+sha256sum -c MANIFEST_CP14.sha256
+python -m pytest -q tests tests_cp06_compat tests_cp08 tests_cp09 tests_cp10 tests_cp10_compat 
+tests_cp11 tests_cp12_compat tests_cp12 tests_cp13_compat tests_cp13 tests_cp14_compat tests_cp14 
+tests_cp15_compat tests_cp15
+python checkpoint_cp15.py
+Local Challenge i Independent Audit uruchamia się osobno z PYTHONPATH wskazującym rozpakowanego 
+kandydata. Testy są offline i wykorzystują syntetyczne dane/klucze.
+16. Podstawa źródłowa
+ID Artefakt Rola w raporcie
+S1
+Information_Passport_v0_1_Start_Nowego_
+Czatu_20260927(1).pdf
+Geneza, zakres, minimalny kontrakt 
+danych, CASE 001 i plan pierwszego 
+checkpointu.
+S2
+CHECKPOINT_01.md + 
+REPORT_CP01_AUDIT.md
+Implementacja CP-01, wyniki i pierwszy 
+niezależny boundary audit.
+S3
+CHECKPOINT_CP02.md + 
+REPORT_CP02_INDEPENDENT_AUDIT.md
+Autoryzacja request/issuance, 
+inspect/consume, ustalenia CP-02.
+S4
+CHECKPOINT_CP03.md + 
+REPORT_CP03_INDEPENDENT_AUDIT.md
+Receipt-specific use intent, event 
+uniqueness i topology finding.
+S5
+CHECKPOINT_CP04.md + 
+REPORT_CP04_INDEPENDENT_AUDIT.md
+Kanoniczny authority i ustalenia 
+lifecycle/binding.
+S6
+CHECKPOINT_CP05.md ... 
+CHECKPOINT_CP15.md
+Kolejne bounded candidates, lokalne 
+wyniki i ograniczenia.
+S7 REPORT_CP15_INDEPENDENT_AUDIT.md Końcowy niezależny audyt lokalny CP-15: 
+65/65, bez nowego in-scope finding.
+S8
+INFORMATION_PASSPORT_CONSOLIDATE
+D_CP01_CP15.md
+Skonsolidowany evidence handoff i bieżąca
+macierz wyników.
+S9 EVIDENCE_INDEX.csv
+41 archiwów: SHA-256, rozmiary, liczba 
+elementów i ZIP integrity.
+Załącznik A. Indeks archiwów i SHA-256
+Poniższy indeks pochodzi z EVIDENCE_INDEX.csv przygotowanego podczas konsolidacji. Pole ZIP=OK 
+oznacza poprawną strukturę/CRC archiwum, nie wykonanie testów z tego archiwum.
+CP Typ Archiwum SHA-256 ZIP
+CP01 independent_audit Information_Passport_CP01_Indep
+endent_Audit_20260927.zip
+1cc53b87fd1c72540c2799932eed8a
+3182fb8a5f778fe2b23e7eaf72d772
+1e14
+OK
+CP02 candidate Information_Passport_CP02_Candi
+date_20260927.zip
+7027e927f67052a0bfd535570ceac1
+783704341a48a5700257fd9fbbe08
+90bfd
+OK
+CP02 independent_audit Information_Passport_CP02_Indep
+endent_Audit_20260927.zip
+1eba4afbde9d088c7afc6dc8d6161f
+c6e18f2ef04720425ca994fc102fbe9
+add
+OK
+CP03 candidate Information_Passport_CP03_Candi
+date_20260927.zip
+74607f0a0f9858314ed3013d52d63
+3034a07815ebe8291cb5b11f489fa
+OK
+<PARSED TEXT FOR PAGE: 12 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 12
+CP Typ Archiwum SHA-256 ZIP
+bff89a
+CP03 independent_audit Information_Passport_CP03_Indep
+endent_Audit_20260927.zip
+f7348b541e22c60209a6f326016847
+273a6c6031c37affdc5d81f05936c6
+059e
+OK
+CP04 candidate Information_Passport_CP04_Candi
+date_20260927.zip
+c206ba558cdb1efe1d9f2997b94bd
+7053793c3ebfd3dcdef5f754d3df78
+c9fe4
+OK
+CP04 independent_audit Information_Passport_CP04_Indep
+endent_Audit_20260927.zip
+35bcc199dbe4c5e8904b4ba2686b7
+544b8e549fde7a31af3ee5a6f9f36c
+6260a
+OK
+CP05 candidate Information_Passport_CP05_Candi
+date_20260927.zip
+fa0418ae565ad4f468c6d053b9778f
+b6165e072fef93a97ab9da36919ee
+b3d2a
+OK
+CP05 independent_audit Information_Passport_CP05_Indep
+endent_Audit_20260927.zip
+9675de763a1dc99550f6fa7ec0bc49
+30a9deda14b065c5f30681b4bf650
+c5374
+OK
+CP05 local_challenge Information_Passport_CP05_Indep
+endent_Challenge_20260927.zip
+52d63060782ad3d60c3626c508796
+beb176cd6fade528b11c0eee6b911
+16eded
+OK
+CP06 candidate Information_Passport_CP06_Candi
+date_20260927.zip
+2672dd0feabdcf73e496d4e98728d
+460502850dc899524c84523e0f5e12
+594ba
+OK
+CP06 independent_audit Information_Passport_CP06_Indep
+endent_Audit_20260927.zip
+20d37a2f0f6258313d953e925529e9
+cf849123f7fe748fb19a95370329d3
+b3b3
+OK
+CP06 local_challenge Information_Passport_CP06_Local
+_Challenge_20260927.zip
+aa78bb6d8120d28699251bf5ec815
+34d0602e0d9d9c26b9b9962bf0437
+e01b46
+OK
+CP07 candidate Information_Passport_CP07_Candi
+date_20260927.zip
+2097773d7a1eedbbe9d6108c7b834
+81ffb08ab1b2735874a38000ecae03
+cbd7a
+OK
+CP07 independent_audit Information_Passport_CP07_Indep
+endent_Audit_20260927.zip
+9f4f05f875304eddccfd8ed02e0347
+8b67a5de4e775fe34d8d24b701514
+fc8b1
+OK
+CP07 local_challenge Information_Passport_CP07_Local
+_Challenge_20260927.zip
+a1b98489f1c29dc9f196301024682d
+71d3aeefc03d0c7159c957945f4c8b
+50ea
+OK
+CP08 candidate Information_Passport_CP08_Candi
+date_20260927.zip
+177f36088fc6d0001b581fa823a8ff2
+f59e9bcfa1ba1df272f90f7ac9b33d
+250
+OK
+CP08 independent_audit Information_Passport_CP08_Indep
+endent_Audit_20260927.zip
+297652d016b3d7e462749f9b0e340
+0e1628dae21ff5249282dc9ac9310b
+c6f67
+OK
+CP08 local_challenge Information_Passport_CP08_Local
+_Challenge_20260927.zip
+0714ca2f6ea6573c6ad706f9c8bcb7
+94c060fa2cec980e6616c23e3f5d4f2
+3fa
+OK
+CP09 candidate Information_Passport_CP09_Candi
+date_20260927.zip
+2ee413d8975c303bd57e4895ec488
+a65a9f8a46755f8fe37dcdaac5afdc
+05510
+OK
+CP09 independent_audit Information_Passport_CP09_Indep
+endent_Audit_20260927.zip
+9a4df81949edaad9407566b7fe195
+cf64a0e023c02c118abe18a7673eb6
+b6ab0
+OK
+CP09 local_challenge Information_Passport_CP09_Local
+_Challenge_20260927.zip
+839dd1b07f9a32d6f0c9f187ade0ef
+7703419c941bcd7363bbbc16feeb7
+c2888
+OK
+CP10 candidate Information_Passport_CP10_Candi
+date_20260927.zip
+d1a242dfd40296126654f9705a348
+eeb900e5ffba04174724bc76942967
+e9ece
+OK
+CP10 independent_audit Information_Passport_CP10_Indep
+endent_Audit_20260927.zip
+4203da87d2dd87e1719781508348e
+e8956f19722e77268a13d11758ea0
+9508f8
+OK
+CP10 local_challenge Information_Passport_CP10_Local
+_Challenge_20260927.zip
+176df99ef04a30e71534dd9010a72
+25a15faba192aead3cfc2c95bfa6cb
+efb0c
+OK
+CP11 candidate Information_Passport_CP11_Candi
+date_20260927.zip
+cb867efb044aa92452b66309d8f8e
+4e6f329f04d753e8d2b5afe18a415e
+338b1
+OK
+<PARSED TEXT FOR PAGE: 13 / 13>
+INFORMATION PASSPORT v0.1 | Kompleksowy raport z budowy | 2026-10-01 Strona 13
+CP Typ Archiwum SHA-256 ZIP
+CP11 independent_audit Information_Passport_CP11_Indep
+endent_Audit_20260927.zip
+875ed49e3f9500b9b10343d6417ef
+0f235054c066adb7511e40403247c
+2808dd
+OK
+CP11 local_challenge Information_Passport_CP11_Local
+_Challenge_20260927.zip
+c73f914d7db92be5732fc8966349d
+71ba3d064276d78bc15b8a95f6c46
+2e5a57
+OK
+CP12 candidate Information_Passport_CP12_Candi
+date_20260927.zip
+ba6f4d6c568554835b9ff0c0553893
+4f976d1a4f05237dcb792917b2373c
+19c5
+OK
+CP12 independent_audit Information_Passport_CP12_Indep
+endent_Audit_20260927.zip
+197d83dea50dbe957aa9a5be50100
+f871dfefb4592a061bbdf1c82b396a
+02e41
+OK
+CP12 local_challenge Information_Passport_CP12_Local
+_Challenge_20260927.zip
+2d6f6813ba65251509449b8f954b1
+9308ed7fe4b21ad3dfa709dc77096
+eee394
+OK
+CP13 candidate Information_Passport_CP13_Candi
+date_20260927.zip
+fb286feee58c4ac2248b5d3fe3af97
+1964e2283fa66a16dd009b89f0874
+34b17
+OK
+CP13 independent_audit Information_Passport_CP13_Indep
+endent_Audit_20260927.zip
+ff512c9be1440c8ec3f93da4e78c66
+955a9332ffae9da5064810788e5af9
+588c
+OK
+CP13 local_challenge Information_Passport_CP13_Local
+_Challenge_20260927.zip
+78b2bf4bb5844a69bb07040917f63
+4854219a757f2fd6fb2605db898de1
+4192c
+OK
+CP14 candidate Information_Passport_CP14_Candi
+date_20260927.zip
+3b7aba7c55d3f19dab4ba5f9300d0
+102bcabf07dbaa2018f50888a2867f
+97044
+OK
+CP14 independent_audit Information_Passport_CP14_Indep
+endent_Audit_20260927.zip
+ec8a1ff1000bdba68ae93581a716dc
+686d369794e95a38c5c631a6e384a
+20403
+OK
+CP14 local_challenge Information_Passport_CP14_Local
+_Challenge_20260927.zip
+67a0cc6224dfcb9b6e57338ec14e17
+220a002b81715ae0ec3ac44a4422b
+fc606
+OK
+CP15 candidate Information_Passport_CP15_Candi
+date_20260927.zip
+db5c5083361fd032942ea0ed045b7
+55d79261a4483812dc9e3db8ee76f
+dce815
+OK
+CP15 independent_audit Information_Passport_CP15_Indep
+endent_Audit_20260927.zip
+42f4d7a3943da327e01cb81d5dec5
+d74e4afff88d5858fe11ce5e0db346
+e1eee
+OK
+CP15 local_challenge Information_Passport_CP15_Local
+_Challenge_20260927.zip
+6cfc67449e7c831921d77c14ec4093
+bc559ac733f12d107e9a3849100d7
+70719
+OK
+CP01 candidate Information_Passport_v0_1_CP01_
+20260927.zip
+92cd5263593ea6a789c80b583016e
+620431e027626448a888a63b44550
+8eaa5b
+OK
+Końcowy checkpoint
+INFORMATION PASSPORT CP-01–CP-15 — CONSOLIDATED
+CP-15 pozostaje lokalnym kandydatem. Audyt CP-15 nie wykazał nowego in-scope finding w 62 
+kontrolach; trzy dodatkowe testy były jawnie oznaczonymi obserwacjami. Nie uruchamiano CP-16 i nie 
+wykonano integracji z zamrożonym CFC/HAWM.
