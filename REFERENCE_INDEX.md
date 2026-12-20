@@ -38,3 +38,8 @@ This is a **navigation-only index**. Entries retain the claim boundaries stated 
 ## Working-product boundary
 
 Evidence Copilot remains a separate, bounded prototype workstream. Nothing in this index connects CP-15, enables execution, or changes frozen CFC behavior.
+
+
+## Reference shelf — Information Passport research line
+
+- [Information Passport research archive](research/information-passport/README.md) — preserved CP-01 → CP-15 local research record, final CP-15 candidate, independent audit, evidence index and explicit non-claims. **Not frozen, not integrated, not production security certification.**
