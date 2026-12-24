@@ -1,0 +1,358 @@
+{
+  "mode": "reference",
+  "qualification": "DIAGNOSTIC ONLY; independent Python RSA reference; not C# E2E",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "sqlite": "3.55.0",
+  "utc": "2026-12-24T14:29:13.504710+00:00",
+  "status": "PASS",
+  "passed": 22,
+  "total": 22,
+  "planned": 22,
+  "results": [
+    {
+      "id": "E2E01",
+      "actual": [
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "E2E02",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "E2E03",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "E2E04",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "E2E05",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "E2E06",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "E2E07",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "prior_verification": true,
+      "boundary_counts_match": true
+    },
+    {
+      "id": "E2E08",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "REG01_concurrent",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "REG02_nonce_mismatch",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "REG03_restart",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "REG04_distinct_intents",
+      "actual": [
+        "COMMITTED",
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED",
+        "COMMITTED"
+      ],
+      "effects": 2,
+      "expected_effects": 2,
+      "passed": true
+    },
+    {
+      "id": "REG05_unavailable_db",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "REG06_expired_approval",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "REG07_expired_signed_request",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "REG08_approval_mismatch",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "RC01",
+      "actual": [],
+      "expected": [],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "boundary_counts_match": true
+    },
+    {
+      "id": "RC02",
+      "actual": [],
+      "expected": [],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:after",
+          "exit_code": -9,
+          "effects_after_kill": 1
+        }
+      ],
+      "expected_counts": [
+        1
+      ],
+      "boundary_counts_match": true
+    },
+    {
+      "id": "RC03",
+      "actual": [
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "boundary_counts_match": true
+    },
+    {
+      "id": "RC04",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "boundary_counts_match": true
+    },
+    {
+      "id": "RC05",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true,
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "boundary_counts_match": true
+    },
+    {
+      "id": "RC06",
+      "actual": [
+        "DUPLICATE"
+      ],
+      "expected": [
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true,
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        },
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        },
+        {
+          "boundary": "BOUNDARY:after",
+          "exit_code": -9,
+          "effects_after_kill": 1
+        }
+      ],
+      "expected_counts": [
+        0,
+        0,
+        1
+      ],
+      "boundary_counts_match": true
+    }
+  ]
+}

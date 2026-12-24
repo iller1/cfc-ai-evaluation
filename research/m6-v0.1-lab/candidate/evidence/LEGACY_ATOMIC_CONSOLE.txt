@@ -1,0 +1,135 @@
+{
+  "scope": "synthetic SQLite model; eligibility supplied by harness; exception faults only",
+  "results": [
+    {
+      "id": "AT01",
+      "actual": [
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "AT02",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AT03",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "AT04",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "AT05",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AT06",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "AT07",
+      "actual": [
+        "INTERRUPTED"
+      ],
+      "expected": [
+        "INTERRUPTED"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AT08",
+      "actual": [
+        "INTERRUPTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "INTERRUPTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "AT09",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AT10",
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

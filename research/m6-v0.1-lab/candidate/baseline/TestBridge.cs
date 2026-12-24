@@ -1,0 +1,1 @@
+namespace M6LabV03 { public static class TestBridge { public static string Run(byte[] r, byte[] s, byte[] p, byte[] b, byte[] c, System.Collections.Generic.Dictionary<string,string> d, string ph, string ch, System.DateTime t) { return M6AuthorizationCore.Evaluate(r,s,p,b,c,d,ph,ch,t); } } }
