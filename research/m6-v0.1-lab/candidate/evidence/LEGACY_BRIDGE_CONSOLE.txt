@@ -1,0 +1,87 @@
+{
+  "scope": "fixed fixtures; local report handoff; synthetic approval and clock; no independent authority",
+  "results": [
+    {
+      "id": "AC01",
+      "verifier": "ELIGIBLE_FOR_ATOMIC_GATE_ONLY",
+      "actual": "COMMITTED",
+      "expected": "COMMITTED",
+      "effects": 1,
+      "passed": true
+    },
+    {
+      "id": "AC02",
+      "verifier": "DENY_SIGNATURE",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC03",
+      "verifier": "DENY_PAYLOAD_MISMATCH",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC04",
+      "verifier": "DENY_POLICY_BINDING",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC05",
+      "verifier": "DENY_TIME_WINDOW",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC06",
+      "verifier": "DENY_POLICY_STATE",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC07",
+      "verifier": "DENY_TRUST_INPUT_INTEGRITY",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC08",
+      "verifier": "DENY_NONCE_FORMAT",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC09",
+      "verifier": "DENY_MISSING_INPUT",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    },
+    {
+      "id": "AC10",
+      "verifier": "DENY_POLICY_BINDING",
+      "actual": "DENY",
+      "expected": "DENY",
+      "effects": 0,
+      "passed": true
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

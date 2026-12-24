@@ -1,0 +1,34 @@
+{
+  "candidate_payloads": 38,
+  "original_payloads": 16,
+  "original_entries_byte_identical": 17,
+  "groups": {
+    "E2E": 8,
+    "REG": 8,
+    "RC_native": 6,
+    "AC": 10,
+    "bridge": 10,
+    "IR": 8,
+    "RC_legacy": 6,
+    "AT": 10
+  },
+  "total": 66,
+  "native_process_kills": 8,
+  "legacy_process_kills": 8,
+  "status": {
+    "native_exit": 0,
+    "legacy_exit": 0,
+    "atomic_exit": 0,
+    "disposition": "REVIEW_REQUIRED_NOT_PROMOTED"
+  },
+  "source_scope": "Operator-submitted reports and consoles; legacy raw JSON files not supplied, extracted console JSON not independent; no live Windows repetition",
+  "input_sha256": {
+    "M6_LEGACY_ATOMIC_CONSOLE.txt": "3675fba17d6f1d4ef9ce1ace5cfbbedc0283f1de03c0c6f220a2e9d702c8118a",
+    "M6_LEGACY_CONSOLE.txt": "4218b193b5913b058ce4d2f105b8113a327f2efd927ec237cedcfdd3b6d5713a",
+    "M6_NATIVE_CONSOLE.txt": "357a9b749b0cdbc2197a00d44c214e761b6efff12579f0d2e746983e22f2e75a",
+    "M6_NATIVE_E2E_RESULTS.json": "9e1d51bbc363f2319a60b8ee1840dd768f1b225ee64079e792cdbc1c54ff4858",
+    "M6_SECURE_INTEGRATION_v0.1_CANDIDATE.zip": "b4a2c6dc7efbcf85cdbe0d4c3f7707cbd45f7db02fa32cf11bae63f4801b937e",
+    "RUN_STATUS.json": "c3f85e1e02e9239c41dfadaa637ab7373d5777d03e66355f0ea2044f3e4036e8",
+    "Wklejony tekst(20261224-144157).txt": "3528ecf11e6e37b060b4c98a8c6883c43b762edd63b15766b7fa860fb28d8439"
+  }
+}

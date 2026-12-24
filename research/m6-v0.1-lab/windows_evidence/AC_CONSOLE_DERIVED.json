@@ -1,0 +1,67 @@
+{
+  "provenance": "Extracted from operator legacy console, not raw M6_AC_RESULTS.json",
+  "results": [
+    {
+      "id": "AC01",
+      "expected": "ELIGIBLE_FOR_ATOMIC_GATE_ONLY",
+      "actual": "ELIGIBLE_FOR_ATOMIC_GATE_ONLY",
+      "passed": true
+    },
+    {
+      "id": "AC02",
+      "expected": "DENY_SIGNATURE",
+      "actual": "DENY_SIGNATURE",
+      "passed": true
+    },
+    {
+      "id": "AC03",
+      "expected": "DENY_PAYLOAD_MISMATCH",
+      "actual": "DENY_PAYLOAD_MISMATCH",
+      "passed": true
+    },
+    {
+      "id": "AC04",
+      "expected": "DENY_POLICY_BINDING",
+      "actual": "DENY_POLICY_BINDING",
+      "passed": true
+    },
+    {
+      "id": "AC05",
+      "expected": "DENY_TIME_WINDOW",
+      "actual": "DENY_TIME_WINDOW",
+      "passed": true
+    },
+    {
+      "id": "AC06",
+      "expected": "DENY_POLICY_STATE",
+      "actual": "DENY_POLICY_STATE",
+      "passed": true
+    },
+    {
+      "id": "AC07",
+      "expected": "DENY_TRUST_INPUT_INTEGRITY",
+      "actual": "DENY_TRUST_INPUT_INTEGRITY",
+      "passed": true
+    },
+    {
+      "id": "AC08",
+      "expected": "DENY_NONCE_FORMAT",
+      "actual": "DENY_NONCE_FORMAT",
+      "passed": true
+    },
+    {
+      "id": "AC09",
+      "expected": "DENY_MISSING_INPUT",
+      "actual": "DENY_MISSING_INPUT",
+      "passed": true
+    },
+    {
+      "id": "AC10",
+      "expected": "DENY_POLICY_BINDING",
+      "actual": "DENY_POLICY_BINDING",
+      "passed": true
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

@@ -1,0 +1,116 @@
+{
+  "provenance": "Extracted from operator legacy console, not raw standalone report",
+  "scope": "fixed fixtures; synthetic approval; report handoff; separate process restart; unavailable path probe",
+  "results": [
+    {
+      "id": "IR01",
+      "actual": [
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "IR02",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "IR03",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "IR04",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "IR05",
+      "actual": [
+        "COMMITTED",
+        "DENY"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DENY"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "IR06",
+      "actual": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "expected": [
+        "COMMITTED",
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "IR07",
+      "actual": [
+        "COMMITTED",
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED",
+        "COMMITTED"
+      ],
+      "effects": 2,
+      "expected_effects": 2,
+      "passed": true
+    },
+    {
+      "id": "IR08",
+      "actual": [
+        "DENY_REGISTRY_UNAVAILABLE"
+      ],
+      "expected": [
+        "DENY_REGISTRY_UNAVAILABLE"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

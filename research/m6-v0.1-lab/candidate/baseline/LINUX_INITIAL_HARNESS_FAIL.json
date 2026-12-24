@@ -1,0 +1,143 @@
+{
+  "scope": "synthetic SQLite; actual child process kill at instrumented commit boundary; fixed report and clock; no power loss or independent authority",
+  "results": [
+    {
+      "id": "RC01",
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "actual": [],
+      "expected": [],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "RC02",
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:after",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        1
+      ],
+      "actual": [],
+      "expected": [],
+      "effects": 0,
+      "expected_effects": 1,
+      "passed": false
+    },
+    {
+      "id": "RC03",
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "actual": [
+        "COMMITTED"
+      ],
+      "expected": [
+        "COMMITTED"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": true
+    },
+    {
+      "id": "RC04",
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "RC05",
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0
+      ],
+      "actual": [
+        "DENY"
+      ],
+      "expected": [
+        "DENY"
+      ],
+      "effects": 0,
+      "expected_effects": 0,
+      "passed": true
+    },
+    {
+      "id": "RC06",
+      "terminations": [
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        },
+        {
+          "boundary": "BOUNDARY:before",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        },
+        {
+          "boundary": "BOUNDARY:after",
+          "exit_code": -9,
+          "effects_after_kill": 0
+        }
+      ],
+      "expected_counts": [
+        0,
+        0,
+        1
+      ],
+      "actual": [
+        "COMMITTED"
+      ],
+      "expected": [
+        "DUPLICATE"
+      ],
+      "effects": 1,
+      "expected_effects": 1,
+      "passed": false
+    }
+  ],
+  "passed": 4,
+  "total": 6
+}

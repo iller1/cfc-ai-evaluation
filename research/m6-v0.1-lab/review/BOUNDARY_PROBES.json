@@ -1,0 +1,59 @@
+{
+  "scope": "AI-assisted local synthetic probes; not native C# reproduction",
+  "results": [
+    {
+      "id": "P01_LEGACY_OWN_SCHEMA",
+      "observed": {
+        "result": "COMMITTED",
+        "effects": 1
+      },
+      "meaning": "Legacy callable commits its isolated synthetic DB without RSA; not deployable."
+    },
+    {
+      "id": "P02_LEGACY_SECURE_SCHEMA",
+      "observed": {
+        "result": "OperationalError: no such column: payload",
+        "effects": 0
+      },
+      "meaning": "Unchanged schemas incompatible: legacy API did not commit to new DB in this probe."
+    },
+    {
+      "id": "P03_NATIVE_UNAVAILABLE",
+      "observed": {
+        "result": "DENY",
+        "status": "ERROR",
+        "effects": 0
+      },
+      "meaning": "Actual Gate denies on unavailable runtime; this is not Windows E2E."
+    },
+    {
+      "id": "P04_NONCE_COLLISION_REFERENCE",
+      "observed": {
+        "outcomes": [
+          "COMMITTED",
+          "DUPLICATE"
+        ],
+        "effects": 1,
+        "stored": [
+          [
+            "I1",
+            "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+            "A1"
+          ]
+        ]
+      },
+      "meaning": "Reference path: second intent not executed; generic DUPLICATE is not proof of same completed operation."
+    },
+    {
+      "id": "P05_REPORT_REFERENCE",
+      "observed": {
+        "outcomes": [
+          "DENY",
+          "COMMITTED"
+        ],
+        "effects": 1
+      },
+      "meaning": "Diagnostic signed request matters; report neither grants nor vetoes authority."
+    }
+  ]
+}

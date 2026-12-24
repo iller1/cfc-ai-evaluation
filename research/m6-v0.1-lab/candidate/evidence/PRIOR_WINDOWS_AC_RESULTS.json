@@ -1,0 +1,68 @@
+﻿{
+    "version":  "0.3",
+    "source_sha256":  "88D8071487DA70FAC2A0CC0ECDF19E158A39CE50D48C15DD9058FF57A842C16C",
+    "results":  [
+                    {
+                        "id":  "AC01",
+                        "expected":  "ELIGIBLE_FOR_ATOMIC_GATE_ONLY",
+                        "actual":  "ELIGIBLE_FOR_ATOMIC_GATE_ONLY",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC02",
+                        "expected":  "DENY_SIGNATURE",
+                        "actual":  "DENY_SIGNATURE",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC03",
+                        "expected":  "DENY_PAYLOAD_MISMATCH",
+                        "actual":  "DENY_PAYLOAD_MISMATCH",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC04",
+                        "expected":  "DENY_POLICY_BINDING",
+                        "actual":  "DENY_POLICY_BINDING",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC05",
+                        "expected":  "DENY_TIME_WINDOW",
+                        "actual":  "DENY_TIME_WINDOW",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC06",
+                        "expected":  "DENY_POLICY_STATE",
+                        "actual":  "DENY_POLICY_STATE",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC07",
+                        "expected":  "DENY_TRUST_INPUT_INTEGRITY",
+                        "actual":  "DENY_TRUST_INPUT_INTEGRITY",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC08",
+                        "expected":  "DENY_NONCE_FORMAT",
+                        "actual":  "DENY_NONCE_FORMAT",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC09",
+                        "expected":  "DENY_MISSING_INPUT",
+                        "actual":  "DENY_MISSING_INPUT",
+                        "pass":  true
+                    },
+                    {
+                        "id":  "AC10",
+                        "expected":  "DENY_POLICY_BINDING",
+                        "actual":  "DENY_POLICY_BINDING",
+                        "pass":  true
+                    }
+                ],
+    "passed":  10,
+    "total":  10
+}

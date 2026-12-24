@@ -1,0 +1,7 @@
+{
+  "scope": "actual native gate unavailable-runtime fail-closed probe, not native E2E",
+  "actual": "DENY",
+  "verifier_status": "ERROR",
+  "effects": 0,
+  "passed": true
+}
