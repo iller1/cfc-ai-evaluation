@@ -3,6 +3,8 @@
 **Date:** 18 December 2026
 **Status:** candidate frozen for bounded technical evaluation and independent human first-use testing. Not a public binary release, production admission or authorization to act.
 
+> **Subsequent checkpoint (18 December 2026):** see the [author-led Windows technical acceptance](CFC_ENTERPRISE_PILOT_RC6_WINDOWS_ACCEPTANCE_2026-12-18.md) for the identical digest-pinned RC6 archive. The bounded Windows technical gate passed in that session; the original freeze-time statements below are retained as historical evidence. Conventional Windows SDK installation, independent human first-use, macOS, comprehensive security and operational effectiveness remain unverified. Public binary and company distribution remain HOLD.
+
 ## Artifact identity
 
 | Item | Value |

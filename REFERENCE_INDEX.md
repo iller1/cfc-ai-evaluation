@@ -33,7 +33,7 @@ This is a **navigation-only index**. Entries retain the claim boundaries stated 
 2. Do not rescore or rewrite historical outcomes, including negative results.
 3. Distinguish **documented**, **internally tested**, **independently reproduced**, and **not run**.
 4. Future cleanup should edit navigation links first; any physical move requires a separate link/manifest impact review.
-5. M6 authorization-to-action remains **HOLD**; **E2E 0/6 gates closed** is not six failed executions.
+5. M6 authorization-to-action: **RESEARCH CLOSED — LAB ONLY — NOT PROMOTED** (owner-approved administrative closure, 26 December 2026; [PR #123](https://github.com/iller1/cfc-ai-evaluation/pull/123) closed without merge; [issue #121](https://github.com/iller1/cfc-ai-evaluation/issues/121) closed as not planned). Further research and promotion are STOP. Historical HOLD, FAIL, NOT_RUN and unresolved limitations remain preserved; **E2E 0/6 gates closed** was a historical qualification status, not six failed executions and not an active backlog.
 
 ## Working-product boundary
 

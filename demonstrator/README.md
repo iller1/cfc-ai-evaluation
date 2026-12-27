@@ -6,7 +6,7 @@ Minimal local demonstrator over the frozen CFC Anchor execution track.
 
 ## Security update
 
-Use v1.0.1 for local evaluation. It supersedes the v1.0 browser server, which could serve files outside the demo folder. Stop any older server and extract the new package into a fresh directory. Keep the default loopback binding. Use only synthetic cases.
+v1.0.1 is a historical, targeted security maintenance release for limited local synthetic reference evaluation. It supersedes the v1.0 browser server, which could serve files outside the demo folder. Do not run the v1.0 or RC1 browser servers. v1.0.1 does not include all subsequent RC6 input-validation and HTTP-boundary hardening and must not be used for current custom-input reliability evaluation or as a substitute for RC6. See the [current RC6 status](../integration/README.md); public RC6 binary publication and company distribution remain HOLD. For permitted historical local reference evaluation, stop any older server, extract the v1.0.1 package into a fresh directory, keep the default loopback binding and use only synthetic cases.
 
 The server now serves only the UI and configured reference files as static content. Run `python verify_http_boundary.py` to check local HTTP routes, then `python verify_release.py` to verify the manifest and controller replays. This targeted check covers the reported file access issue. It provides no production approval.
 

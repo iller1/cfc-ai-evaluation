@@ -51,4 +51,4 @@ One PASS supports only one bounded first-use observation.
 
 Broader claims about ease of integration require multiple unfamiliar testers and preservation of failures, delays, confusion, and abandoned attempts as well as successful runs.
 
-The v0.4 RC must remain unchanged during a given test attempt. Material fixes belong in a successor candidate.
+The current test candidate is the exact frozen Enterprise Pilot RC6 archive identified in the [current RC6 status and instructions](README.md). Obtain it only after authorized distribution; do not substitute the historical v0.4 RC1 or RC2. Record the actual documented route used (standard-library-first or conventional offline SDK installation), failures and fallback attempts separately. The 15/30-minute targets and expected outcomes above are unchanged. The selected candidate must remain unchanged during a given test attempt. Material fixes belong in a successor candidate, if justified.

@@ -11,6 +11,11 @@ CFC is an experimental framework focused on one narrow reliability question:
 
 It is not presented as a general AI-safety system, a production-ready enterprise control layer, or a replacement for model evaluation, factuality testing, or domain review.
 
+## Start here — prospective clients and independent testers
+
+- **For organisations:** if AI-assisted QA, supplier review or a similar workflow can reach a conclusion before required evidence is available, CFC offers a bounded, explicit evidence-state check for evaluation. Discuss one synthetic workflow with the project author before considering a pilot. In the [author-led Windows checkpoint](checkpoints/CFC_ENTERPRISE_PILOT_RC6_WINDOWS_ACCEPTANCE_2026-12-18.md), four synthetic chair-quality records matched their expected decisions (4/4); this is not evidence of actual manufacturing outcomes or business effectiveness.
+- **For independent Python developers:** see the [RC6 tester invitation](integration/TESTER_INVITATION.md) and [current candidate instructions](integration/README.md). The 15/30-minute targets remain unverified. Contact the project author to register interest in a controlled, offline, synthetic, read-only/non-authorizing evaluation when distribution is authorized. RC6 is not publicly downloadable, and company distribution remains HOLD.
+
 ## Start here — three productization tracks
 
 These are distinct experimental tracks built around the same frozen CFC foundation.

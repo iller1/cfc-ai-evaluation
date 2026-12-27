@@ -9,7 +9,11 @@
 
 The records below retain the past engineering results and boundaries; no frozen component, result or release asset is modified by this navigation update.
 
-## Research checkpoint — 11 December 2026
+## M6 research disposition — 26 December 2026
+
+**RESEARCH CLOSED — LAB ONLY — NOT PROMOTED.** Active M6 research is discontinued by owner decision. [PR #123](https://github.com/iller1/cfc-ai-evaluation/pull/123) was closed without merge and [issue #121](https://github.com/iller1/cfc-ai-evaluation/issues/121) was closed as not planned. Historical branches, results, negative findings, HOLD/FAIL/NOT_RUN classifications and unresolved technical limitations remain preserved. Further M6 research, qualification and promotion are STOP, not an active backlog. This is administrative closure, not technical acceptance, independent human certification, or evidence of external-effect assurance. M6 remains outside RC6 and the frozen CFC components.
+
+## Research checkpoint — 11 December 2026 (historical; M6 disposition superseded above)
 
 The frozen public baselines and released Demonstrator remain unchanged. A separate bounded research workstream is examining the distinction between authorized execution, observed effects and evidence-supported decision closure. This work is not operationally integrated into the public controller or the Integration Layer.
 
